@@ -30,6 +30,7 @@ export function SecurityToolOptions({
   const validLocale = (locale as string) || 'en';
   const isZh = validLocale.toLowerCase().startsWith('zh');
 
+  const isRu = validLocale.toLowerCase().startsWith('ru');
   switch (toolId) {
     case 'sanitize-pdf':
     case 'deep-sanitize': {
@@ -44,16 +45,16 @@ export function SecurityToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '安全深度脱敏项勾选' : 'Sanitization Scope'}
+              {isRu ? 'Что очищать' : isZh ? '安全深度脱敏项勾选' : 'Sanitization Scope'}
             </label>
             <div className="space-y-2 text-xs">
               {[
-                { key: 'removeJavaScript', label: isZh ? '剔除所有可执行 JavaScript 脚本' : 'Remove JavaScript Scripts', val: removeJavaScript },
-                { key: 'removeAttachments', label: isZh ? '剥离嵌入的内嵌文件附件' : 'Remove Embedded Attachments', val: removeAttachments },
-                { key: 'removeLinks', label: isZh ? '清除所有外部跳转超链接' : 'Remove External Hyperlinks', val: removeLinks },
-                { key: 'flattenForms', label: isZh ? '展平交互式表单字段为静态文本' : 'Flatten Form Fields', val: flattenForms },
-                { key: 'removeMetadata', label: isZh ? '抹除隐藏的文档元数据与编辑历史' : 'Purge Metadata & History', val: removeMetadata },
-                { key: 'removeAnnotations', label: isZh ? '清除批注与隐藏图层' : 'Strip Annotations & Hidden OCG', val: removeAnnotations },
+                { key: 'removeJavaScript', label: isRu ? 'Удалить скрипты JavaScript' : isZh ? '剔除所有可执行 JavaScript 脚本' : 'Remove JavaScript Scripts', val: removeJavaScript },
+                { key: 'removeAttachments', label: isRu ? 'Удалить встроенные вложения' : isZh ? '剥离嵌入的内嵌文件附件' : 'Remove Embedded Attachments', val: removeAttachments },
+                { key: 'removeLinks', label: isRu ? 'Удалить внешние ссылки' : isZh ? '清除所有外部跳转超链接' : 'Remove External Hyperlinks', val: removeLinks },
+                { key: 'flattenForms', label: isRu ? 'Свести поля форм' : isZh ? '展平交互式表单字段为静态文本' : 'Flatten Form Fields', val: flattenForms },
+                { key: 'removeMetadata', label: isRu ? 'Удалить метаданные и историю' : isZh ? '抹除隐藏的文档元数据与编辑历史' : 'Purge Metadata & History', val: removeMetadata },
+                { key: 'removeAnnotations', label: isRu ? 'Удалить аннотации и скрытые слои OCG' : isZh ? '清除批注与隐藏图层' : 'Strip Annotations & Hidden OCG', val: removeAnnotations },
               ].map((item) => (
                 <label key={item.key} className="flex items-center justify-between p-2 rounded-lg border border-border/50 hover:bg-muted/40 cursor-pointer">
                   <span>{item.label}</span>
@@ -84,25 +85,25 @@ export function SecurityToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '搜索与永久遮盖 (脱敏)' : 'Search & Redact'}
+              {isRu ? 'Найти и скрыть' : isZh ? '搜索与永久遮盖 (脱敏)' : 'Search & Redact'}
             </label>
             <div className="space-y-1.5">
               <label className="text-xs font-medium text-foreground">
-                {isZh ? '要遮盖的关键词 (逗号分隔)' : 'Keywords to Redact'}
+                {isRu ? 'Слова для скрытия' : isZh ? '要遮盖的关键词 (逗号分隔)' : 'Keywords to Redact'}
               </label>
               <input
                 type="text"
                 value={searchTermsInput}
                 onChange={(e) => onChange('searchTermsInput', e.target.value)}
-                placeholder={isZh ? '例如: 绝密, 密码, 身份证号' : 'e.g. Secret, Password, SSN'}
+                placeholder={isRu ? 'например, Секретно, Пароль, СНИЛС' : isZh ? '例如: 绝密, 密码, 身份证号' : 'e.g. Secret, Password, SSN'}
                 className="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background"
               />
             </div>
             <div className="grid grid-cols-3 gap-2 text-xs pt-1">
               {[
-                { key: 'caseSensitive', label: isZh ? '大小写敏感' : 'Match Case', val: caseSensitive },
-                { key: 'wholeWord', label: isZh ? '整词匹配' : 'Whole Word', val: wholeWord },
-                { key: 'useRegex', label: isZh ? '正则表达式' : 'Regex Mode', val: useRegex },
+                { key: 'caseSensitive', label: isRu ? 'С учётом регистра' : isZh ? '大小写敏感' : 'Match Case', val: caseSensitive },
+                { key: 'wholeWord', label: isRu ? 'Целые слова' : isZh ? '整词匹配' : 'Whole Word', val: wholeWord },
+                { key: 'useRegex', label: isRu ? 'Регулярные выражения' : isZh ? '正则表达式' : 'Regex Mode', val: useRegex },
               ].map((m) => (
                 <label key={m.key} className="flex items-center gap-1.5 cursor-pointer">
                   <input
@@ -116,7 +117,7 @@ export function SecurityToolOptions({
               ))}
             </div>
             <div className="flex items-center justify-between text-xs pt-2">
-              <span>{isZh ? '遮盖色条颜色' : 'Redaction Color'}</span>
+              <span>{isRu ? 'Цвет плашки' : isZh ? '遮盖色条颜色' : 'Redaction Color'}</span>
               <div className="flex items-center gap-2">
                 <input
                   type="color"
@@ -128,12 +129,12 @@ export function SecurityToolOptions({
               </div>
             </div>
             <div className="space-y-1.5 pt-1">
-              <label className="text-xs text-muted-foreground">{isZh ? '覆盖印文字 (可选)' : 'Overlay Text (Optional)'}</label>
+              <label className="text-xs text-muted-foreground">{isRu ? 'Текст поверх (необязательно)' : isZh ? '覆盖印文字 (可选)' : 'Overlay Text (Optional)'}</label>
               <input
                 type="text"
                 value={replacementText}
                 onChange={(e) => onChange('replacementText', e.target.value)}
-                placeholder={isZh ? '留空为纯色遮挡，或填 [已脱敏]' : 'Leave blank or [REDACTED]'}
+                placeholder={isRu ? 'Оставьте пустым или [СКРЫТО]' : isZh ? '留空为纯色遮挡，或填 [已脱敏]' : 'Leave blank or [REDACTED]'}
                 className="w-full px-3 py-1.5 text-xs rounded-lg border border-border bg-background"
               />
             </div>
@@ -152,13 +153,13 @@ export function SecurityToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '智能敏感隐私数据自动脱敏' : 'Smart Privacy Redactor'}
+              {isRu ? 'Умное скрытие персональных данных' : isZh ? '智能敏感隐私数据自动脱敏' : 'Smart Privacy Redactor'}
             </label>
             <div className="space-y-2 text-xs">
               {[
-                { key: 'idRedact', label: isZh ? '居民身份证号 / 驾照编号' : 'National ID / SSN', val: idRedact },
-                { key: 'phoneRedact', label: isZh ? '11 位手机号码及固话' : 'Phone Numbers', val: phoneRedact },
-                { key: 'emailRedact', label: isZh ? '电子邮箱地址 (Email)' : 'Email Addresses', val: emailRedact },
+                { key: 'idRedact', label: isRu ? 'Паспорт / СНИЛС / ИНН' : isZh ? '居民身份证号 / 驾照编号' : 'National ID / SSN', val: idRedact },
+                { key: 'phoneRedact', label: isRu ? 'Номера телефонов' : isZh ? '11 位手机号码及固话' : 'Phone Numbers', val: phoneRedact },
+                { key: 'emailRedact', label: isRu ? 'Email-адреса' : isZh ? '电子邮箱地址 (Email)' : 'Email Addresses', val: emailRedact },
               ].map((item) => (
                 <label key={item.key} className="flex items-center justify-between p-2 rounded-lg border border-border/50 hover:bg-muted/40 cursor-pointer">
                   <span>{item.label}</span>
@@ -172,12 +173,12 @@ export function SecurityToolOptions({
               ))}
             </div>
             <div className="space-y-1.5 pt-2">
-              <label className="text-xs text-muted-foreground">{isZh ? '追加自定义脱敏词' : 'Additional Keywords'}</label>
+              <label className="text-xs text-muted-foreground">{isRu ? 'Дополнительные слова' : isZh ? '追加自定义脱敏词' : 'Additional Keywords'}</label>
               <input
                 type="text"
                 value={customKeywords}
                 onChange={(e) => onChange('customKeywords', e.target.value)}
-                placeholder={isZh ? '逗号分隔关键词' : 'Comma separated'}
+                placeholder={isRu ? 'Через запятую' : isZh ? '逗号分隔关键词' : 'Comma separated'}
                 className="w-full px-3 py-1.5 text-xs rounded-lg border border-border bg-background"
               />
             </div>
@@ -197,14 +198,14 @@ export function SecurityToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? 'PDF 权限细粒度配置' : 'Security Permissions'}
+              {isRu ? 'Права доступа' : isZh ? 'PDF 权限细粒度配置' : 'Security Permissions'}
             </label>
             <div className="space-y-2 text-xs">
               {[
-                { key: 'allowPrinting', label: isZh ? '允许打印文档' : 'Allow Printing', val: allowPrinting },
-                { key: 'allowCopying', label: isZh ? '允许复制文本与图片' : 'Allow Copying Content', val: allowCopying },
-                { key: 'allowModifying', label: isZh ? '允许修改页面结构' : 'Allow Page Modifying', val: allowModifying },
-                { key: 'allowAnnotating', label: isZh ? '允许添加批注与图章' : 'Allow Annotating & Signing', val: allowAnnotating },
+                { key: 'allowPrinting', label: isRu ? 'Разрешить печать' : isZh ? '允许打印文档' : 'Allow Printing', val: allowPrinting },
+                { key: 'allowCopying', label: isRu ? 'Разрешить копирование' : isZh ? '允许复制文本与图片' : 'Allow Copying Content', val: allowCopying },
+                { key: 'allowModifying', label: isRu ? 'Разрешить изменение страниц' : isZh ? '允许修改页面结构' : 'Allow Page Modifying', val: allowModifying },
+                { key: 'allowAnnotating', label: isRu ? 'Разрешить аннотации и подписи' : isZh ? '允许添加批注与图章' : 'Allow Annotating & Signing', val: allowAnnotating },
               ].map((p) => (
                 <label key={p.key} className="flex items-center justify-between p-2 rounded-lg border border-border/50 hover:bg-muted/40 cursor-pointer">
                   <span>{p.label}</span>
@@ -218,12 +219,12 @@ export function SecurityToolOptions({
               ))}
             </div>
             <div className="space-y-1.5 pt-2">
-              <label className="text-xs font-medium text-foreground">{isZh ? '所有者保护密码 (必须设置)' : 'Owner Master Password'}</label>
+              <label className="text-xs font-medium text-foreground">{isRu ? 'Главный пароль владельца' : isZh ? '所有者保护密码 (必须设置)' : 'Owner Master Password'}</label>
               <input
                 type="password"
                 value={ownerPassword}
                 onChange={(e) => onChange('ownerPassword', e.target.value)}
-                placeholder={isZh ? '用于锁定上述权限的密码' : 'Password to enforce permissions'}
+                placeholder={isRu ? 'Пароль, чтобы права действовали' : isZh ? '用于锁定上述权限的密码' : 'Password to enforce permissions'}
                 className="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background"
               />
             </div>
@@ -233,7 +234,7 @@ export function SecurityToolOptions({
     }
 
     case 'digital-sign-pdf': {
-      const reason = options.reason || (isZh ? '我已仔细审核并签署此文档' : 'I have reviewed and approved');
+      const reason = options.reason || (isRu ? 'Проверено и утверждено мной' : isZh ? '我已仔细审核并签署此文档' : 'I have reviewed and approved');
       const location = options.location || '';
       const contactInfo = options.contactInfo || '';
       const enableVisible = options.enableVisible ?? true;
@@ -243,11 +244,11 @@ export function SecurityToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '数字证书签署参数' : 'Digital Signature Parameters'}
+              {isRu ? 'Параметры электронной подписи' : isZh ? '数字证书签署参数' : 'Digital Signature Parameters'}
             </label>
             <div className="space-y-2 text-xs">
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '签署缘由 (Reason)' : 'Sign Reason'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Причина подписи' : isZh ? '签署缘由 (Reason)' : 'Sign Reason'}</label>
                 <input
                   type="text"
                   value={reason}
@@ -256,17 +257,17 @@ export function SecurityToolOptions({
                 />
               </div>
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '签署地点 (Location)' : 'Sign Location'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Место подписи' : isZh ? '签署地点 (Location)' : 'Sign Location'}</label>
                 <input
                   type="text"
                   value={location}
                   onChange={(e) => onChange('location', e.target.value)}
-                  placeholder={isZh ? '例如: 深圳 / 线上签署' : 'e.g. London / Online'}
+                  placeholder={isRu ? 'например, Москва / онлайн' : isZh ? '例如: 深圳 / 线上签署' : 'e.g. London / Online'}
                   className="w-full px-3 py-1.5 rounded-lg border border-border bg-background"
                 />
               </div>
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '签署人联系方式' : 'Contact Info'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Контакты' : isZh ? '签署人联系方式' : 'Contact Info'}</label>
                 <input
                   type="text"
                   value={contactInfo}
@@ -276,7 +277,7 @@ export function SecurityToolOptions({
                 />
               </div>
               <div className="pt-2 flex items-center justify-between">
-                <span>{isZh ? '在页面生成可视化签名印戳' : 'Add Visible Signature Stamp'}</span>
+                <span>{isRu ? 'Добавить видимый штамп подписи' : isZh ? '在页面生成可视化签名印戳' : 'Add Visible Signature Stamp'}</span>
                 <input
                   type="checkbox"
                   checked={enableVisible}
@@ -298,15 +299,15 @@ export function SecurityToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '电子火漆与证书加密' : 'Cert Cryptor & Wax Seal'}
+              {isRu ? 'Шифрование сертификатом и сургучная печать' : isZh ? '电子火漆与证书加密' : 'Cert Cryptor & Wax Seal'}
             </label>
             <div className="space-y-1.5">
-              <label className="text-xs text-muted-foreground">{isZh ? '火漆印章颜色' : 'Seal Color'}</label>
+              <label className="text-xs text-muted-foreground">{isRu ? 'Цвет печати' : isZh ? '火漆印章颜色' : 'Seal Color'}</label>
               <div className="grid grid-cols-3 gap-2">
                 {[
-                  { id: 'red', label: isZh ? '朱砂红' : 'Vermilion' },
-                  { id: 'gold', label: isZh ? '烫金色' : 'Gold' },
-                  { id: 'blue', label: isZh ? '青黛蓝' : 'Sapphire' },
+                  { id: 'red', label: isRu ? 'Киноварь' : isZh ? '朱砂红' : 'Vermilion' },
+                  { id: 'gold', label: isRu ? 'Золото' : isZh ? '烫金色' : 'Gold' },
+                  { id: 'blue', label: isRu ? 'Сапфир' : isZh ? '青黛蓝' : 'Sapphire' },
                 ].map((w) => (
                   <button
                     key={w.id}
@@ -324,15 +325,15 @@ export function SecurityToolOptions({
               </div>
             </div>
             <div className="space-y-1.5 pt-2">
-              <label className="text-xs text-muted-foreground">{isZh ? '印章加盖位置' : 'Seal Position'}</label>
+              <label className="text-xs text-muted-foreground">{isRu ? 'Положение печати' : isZh ? '印章加盖位置' : 'Seal Position'}</label>
               <select
                 value={sealPos}
                 onChange={(e) => onChange('sealPos', e.target.value)}
                 className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-border bg-background"
               >
-                <option value="bottom-right">{isZh ? '右下角' : 'Bottom Right'}</option>
-                <option value="top-right">{isZh ? '右上角' : 'Top Right'}</option>
-                <option value="center">{isZh ? '页面中央' : 'Center'}</option>
+                <option value="bottom-right">{isRu ? 'Снизу справа' : isZh ? '右下角' : 'Bottom Right'}</option>
+                <option value="top-right">{isRu ? 'Сверху справа' : isZh ? '右上角' : 'Top Right'}</option>
+                <option value="center">{isRu ? 'По центру' : isZh ? '页面中央' : 'Center'}</option>
               </select>
             </div>
           </div>
@@ -344,16 +345,16 @@ export function SecurityToolOptions({
       const pageNumber = options.pageNumber ?? 1;
       const anchorX = options.anchorX ?? 0.8;
       const anchorY = options.anchorY ?? 0.8;
-      const anchorLabel = options.anchorLabel || (isZh ? '签署人请在此处签名' : 'Sign Here');
+      const anchorLabel = options.anchorLabel || (isRu ? 'Подпишите здесь' : isZh ? '签署人请在此处签名' : 'Sign Here');
 
       return (
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '签名位置锚点提示框' : 'Signature Anchor Helper'}
+              {isRu ? 'Метки для подписи' : isZh ? '签名位置锚点提示框' : 'Signature Anchor Helper'}
             </label>
             <div className="space-y-1.5">
-              <label className="text-xs text-foreground font-medium">{isZh ? '锚点引导提示语' : 'Anchor Label'}</label>
+              <label className="text-xs text-foreground font-medium">{isRu ? 'Текст метки' : isZh ? '锚点引导提示语' : 'Anchor Label'}</label>
               <input
                 type="text"
                 value={anchorLabel}
@@ -363,7 +364,7 @@ export function SecurityToolOptions({
             </div>
             <div className="grid grid-cols-3 gap-2 text-xs pt-1">
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '目标页码' : 'Page'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Страница' : isZh ? '目标页码' : 'Page'}</label>
                 <input
                   type="number"
                   min="1"
@@ -374,7 +375,7 @@ export function SecurityToolOptions({
                 />
               </div>
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '横向位置 X' : 'Anchor X'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'X метки' : isZh ? '横向位置 X' : 'Anchor X'}</label>
                 <input
                   type="number"
                   step="0.05"
@@ -386,7 +387,7 @@ export function SecurityToolOptions({
                 />
               </div>
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '纵向位置 Y' : 'Anchor Y'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Y метки' : isZh ? '纵向位置 Y' : 'Anchor Y'}</label>
                 <input
                   type="number"
                   step="0.05"

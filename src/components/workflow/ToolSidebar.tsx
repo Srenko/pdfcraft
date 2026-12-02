@@ -64,22 +64,22 @@ export function ToolSidebar({
     // Helper function to get tool name with fallback using getToolContent
     const getToolName = (toolId: string): string => {
         if (toolId === 'pdf-input') {
-            return tWorkflow('pdfInput') || (locale === 'zh' ? 'PDF 输入源 (PDF Input)' : 'PDF Input');
+            return tWorkflow('pdfInput') || (locale === 'ru' ? 'Ввод PDF' : locale === 'zh' ? 'PDF 输入源 (PDF Input)' : 'PDF Input');
         }
         if (toolId === 'image-input') {
-            return tWorkflow('imageInput') || (locale === 'zh' ? '图片输入源 (Image Input)' : 'Image Input');
+            return tWorkflow('imageInput') || (locale === 'ru' ? 'Ввод изображений' : locale === 'zh' ? '图片输入源 (Image Input)' : 'Image Input');
         }
         if (toolId === 'file-input') {
-            return tWorkflow('fileInput') || (locale === 'zh' ? '通用文件输入 (File Input)' : 'File Input');
+            return tWorkflow('fileInput') || (locale === 'ru' ? 'Ввод файлов' : locale === 'zh' ? '通用文件输入 (File Input)' : 'File Input');
         }
         if (toolId === 'condition-gateway') {
-            return tWorkflow('conditionGateway') || (locale === 'zh' ? '条件分支 (Condition Gateway)' : 'Condition Gateway');
+            return tWorkflow('conditionGateway') || (locale === 'ru' ? 'Условный переход' : locale === 'zh' ? '条件分支 (Condition Gateway)' : 'Condition Gateway');
         }
         if (toolId === 'download-pdf') {
-            return tWorkflow('downloadPdf') || (locale === 'zh' ? '下载 PDF (Download PDF)' : 'Download PDF');
+            return tWorkflow('downloadPdf') || (locale === 'ru' ? 'Скачать PDF' : locale === 'zh' ? '下载 PDF (Download PDF)' : 'Download PDF');
         }
         if (toolId === 'download-zip') {
-            return tWorkflow('downloadZip') || (locale === 'zh' ? '打包 ZIP 下载 (Download ZIP)' : 'Download ZIP');
+            return tWorkflow('downloadZip') || (locale === 'ru' ? 'Скачать ZIP' : locale === 'zh' ? '打包 ZIP 下载 (Download ZIP)' : 'Download ZIP');
         }
         const content = getToolContent(locale, toolId);
         if (content && content.title) {
@@ -220,15 +220,15 @@ export function ToolSidebar({
         ];
 
         const categoryNames: Record<string, string> = {
-            'input': tWorkflow('inputCategory') || (locale === 'zh' ? '输入源' : 'Input Sources'),
-            'flow-control': tWorkflow('flowControl') || (locale === 'zh' ? '流程控制' : 'Flow Control'),
-            'organize-manage': locale === 'zh' ? '文档组织' : 'Organize & Manage',
-            'edit-annotate': locale === 'zh' ? '编辑与标注' : 'Edit & Annotate',
-            'convert-to-pdf': locale === 'zh' ? '转换为 PDF' : 'Convert to PDF',
-            'convert-from-pdf': locale === 'zh' ? '从 PDF 导出' : 'Convert from PDF',
-            'optimize-repair': locale === 'zh' ? '压缩与优化' : 'Optimize & Repair',
-            'secure-pdf': locale === 'zh' ? '安全与隐私' : 'Security & Privacy',
-            'output': tWorkflow('outputCategory') || (locale === 'zh' ? '输出与交付' : 'Output & Export'),
+            'input': tWorkflow('inputCategory') || (locale === 'ru' ? 'Источники' : locale === 'zh' ? '输入源' : 'Input Sources'),
+            'flow-control': tWorkflow('flowControl') || (locale === 'ru' ? 'Управление потоком' : locale === 'zh' ? '流程控制' : 'Flow Control'),
+            'organize-manage': locale === 'ru' ? 'Упорядочить и управлять' : locale === 'zh' ? '文档组织' : 'Organize & Manage',
+            'edit-annotate': locale === 'ru' ? 'Редактирование и аннотации' : locale === 'zh' ? '编辑与标注' : 'Edit & Annotate',
+            'convert-to-pdf': locale === 'ru' ? 'Конвертация в PDF' : locale === 'zh' ? '转换为 PDF' : 'Convert to PDF',
+            'convert-from-pdf': locale === 'ru' ? 'Конвертация из PDF' : locale === 'zh' ? '从 PDF 导出' : 'Convert from PDF',
+            'optimize-repair': locale === 'ru' ? 'Оптимизация и восстановление' : locale === 'zh' ? '压缩与优化' : 'Optimize & Repair',
+            'secure-pdf': locale === 'ru' ? 'Защита и приватность' : locale === 'zh' ? '安全与隐私' : 'Security & Privacy',
+            'output': tWorkflow('outputCategory') || (locale === 'ru' ? 'Вывод и экспорт' : locale === 'zh' ? '输出与交付' : 'Output & Export'),
         };
 
         const categoryIcons: Record<string, string> = {

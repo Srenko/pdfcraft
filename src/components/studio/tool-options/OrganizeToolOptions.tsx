@@ -38,6 +38,7 @@ export function OrganizeToolOptions({
   const validLocale = (locale as string) || 'en';
   const isZh = validLocale.toLowerCase().startsWith('zh');
 
+  const isRu = validLocale.toLowerCase().startsWith('ru');
   switch (toolId) {
     case 'split-pdf': {
       const splitMode = options.splitMode || 'ranges';
@@ -49,14 +50,14 @@ export function OrganizeToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '拆分模式' : 'Split Mode'}
+              {isRu ? 'Режим разделения' : isZh ? '拆分模式' : 'Split Mode'}
             </label>
             <div className="grid grid-cols-2 gap-2">
               {[
-                { id: 'ranges', label: isZh ? '自定义区间' : 'Custom Ranges', desc: isZh ? '如 1-3, 5-8' : 'e.g. 1-3, 5-8' },
-                { id: 'everyN', label: isZh ? '每隔 N 页' : 'Every N Pages', desc: isZh ? '均匀切分' : 'Even split' },
-                { id: 'all', label: isZh ? '提取所有单页' : 'All Single Pages', desc: isZh ? '每页独立' : 'Each page separate' },
-                { id: 'evenOdd', label: isZh ? '奇偶页拆分' : 'Even / Odd', desc: isZh ? '分离奇偶' : 'Odd / Even' },
+                { id: 'ranges', label: isRu ? 'Свои диапазоны' : isZh ? '自定义区间' : 'Custom Ranges', desc: isRu ? 'например, 1-3, 5-8' : isZh ? '如 1-3, 5-8' : 'e.g. 1-3, 5-8' },
+                { id: 'everyN', label: isRu ? 'Каждые N страниц' : isZh ? '每隔 N 页' : 'Every N Pages', desc: isRu ? 'Равные части' : isZh ? '均匀切分' : 'Even split' },
+                { id: 'all', label: isRu ? 'Все страницы по одной' : isZh ? '提取所有单页' : 'All Single Pages', desc: isRu ? 'Каждая страница отдельно' : isZh ? '每页独立' : 'Each page separate' },
+                { id: 'evenOdd', label: isRu ? 'Чётные / нечётные' : isZh ? '奇偶页拆分' : 'Even / Odd', desc: isRu ? 'Нечётные / чётные' : isZh ? '分离奇偶' : 'Odd / Even' },
               ].map((m) => (
                 <button
                   key={m.id}
@@ -77,17 +78,17 @@ export function OrganizeToolOptions({
             {splitMode === 'ranges' && (
               <div className="space-y-1.5 pt-2">
                 <label className="text-xs font-medium text-foreground">
-                  {isZh ? '页码区间表达式' : 'Page Range Expression'}
+                  {isRu ? 'Диапазон страниц' : isZh ? '页码区间表达式' : 'Page Range Expression'}
                 </label>
                 <input
                   type="text"
                   value={rangeInput}
                   onChange={(e) => onChange('rangeInput', e.target.value)}
-                  placeholder={isZh ? '例如: 1-3, 5, 7-10' : 'e.g. 1-3, 5, 7-10'}
+                  placeholder={isRu ? 'например, 1-3, 5, 7-10' : isZh ? '例如: 1-3, 5, 7-10' : 'e.g. 1-3, 5, 7-10'}
                   className="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/40"
                 />
                 <p className="text-[11px] text-muted-foreground">
-                  {isZh ? `文档共 ${totalPages} 页，用逗号分隔多个区间` : `Total ${totalPages} pages. Separate with commas`}
+                  {isRu ? `Всего страниц: ${totalPages}. Разделяйте запятыми` : isZh ? `文档共 ${totalPages} 页，用逗号分隔多个区间` : `Total ${totalPages} pages. Separate with commas`}
                 </p>
               </div>
             )}
@@ -95,8 +96,8 @@ export function OrganizeToolOptions({
             {splitMode === 'everyN' && (
               <div className="space-y-1.5 pt-2">
                 <div className="flex justify-between text-xs">
-                  <span className="font-medium text-foreground">{isZh ? '每隔几页拆为一个文档' : 'Pages Per Chunk'}</span>
-                  <span className="font-semibold text-primary">{splitCount} {isZh ? '页' : 'pages'}</span>
+                  <span className="font-medium text-foreground">{isRu ? 'Страниц в части' : isZh ? '每隔几页拆为一个文档' : 'Pages Per Chunk'}</span>
+                  <span className="font-semibold text-primary">{splitCount} {isRu ? 'стр.' : isZh ? '页' : 'pages'}</span>
                 </div>
                 <input
                   type="range"
@@ -111,12 +112,12 @@ export function OrganizeToolOptions({
 
             {splitMode === 'evenOdd' && (
               <div className="space-y-1.5 pt-2">
-                <label className="text-xs font-medium text-foreground">{isZh ? '输出范围' : 'Output Target'}</label>
+                <label className="text-xs font-medium text-foreground">{isRu ? 'Что выводить' : isZh ? '输出范围' : 'Output Target'}</label>
                 <div className="grid grid-cols-3 gap-2">
                   {[
-                    { id: 'both', label: isZh ? '两者都导出' : 'Both' },
-                    { id: 'odd', label: isZh ? '仅奇数页' : 'Odd Only' },
-                    { id: 'even', label: isZh ? '仅偶数页' : 'Even Only' },
+                    { id: 'both', label: isRu ? 'Обе' : isZh ? '两者都导出' : 'Both' },
+                    { id: 'odd', label: isRu ? 'Только нечётные' : isZh ? '仅奇数页' : 'Odd Only' },
+                    { id: 'even', label: isRu ? 'Только чётные' : isZh ? '仅偶数页' : 'Even Only' },
                   ].map((o) => (
                     <button
                       key={o.id}
@@ -147,7 +148,7 @@ export function OrganizeToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '分割方向与比例' : 'Divide Direction & Ratio'}
+              {isRu ? 'Направление и пропорция деления' : isZh ? '分割方向与比例' : 'Divide Direction & Ratio'}
             </label>
             <div className="grid grid-cols-2 gap-2">
               <button
@@ -159,7 +160,7 @@ export function OrganizeToolOptions({
                     : 'border-border/60 hover:bg-muted/50'
                 }`}
               >
-                {isZh ? '垂直左右对半' : 'Vertical (Left / Right)'}
+                {isRu ? 'Вертикально (слева / справа)' : isZh ? '垂直左右对半' : 'Vertical (Left / Right)'}
               </button>
               <button
                 type="button"
@@ -170,12 +171,12 @@ export function OrganizeToolOptions({
                     : 'border-border/60 hover:bg-muted/50'
                 }`}
               >
-                {isZh ? '水平上下对半' : 'Horizontal (Top / Bottom)'}
+                {isRu ? 'Горизонтально (сверху / снизу)' : isZh ? '水平上下对半' : 'Horizontal (Top / Bottom)'}
               </button>
             </div>
             <div className="space-y-1.5 pt-2">
               <div className="flex justify-between text-xs">
-                <span>{isZh ? '分割线位置' : 'Split Ratio'}</span>
+                <span>{isRu ? 'Пропорция деления' : isZh ? '分割线位置' : 'Split Ratio'}</span>
                 <span className="font-semibold text-primary">{Math.round(splitRatio * 100)}%</span>
               </div>
               <input
@@ -202,7 +203,7 @@ export function OrganizeToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '单页拼接排列' : 'Combine Direction'}
+              {isRu ? 'Направление склейки' : isZh ? '单页拼接排列' : 'Combine Direction'}
             </label>
             <div className="grid grid-cols-2 gap-2">
               <button
@@ -214,7 +215,7 @@ export function OrganizeToolOptions({
                     : 'border-border/60 hover:bg-muted/50'
                 }`}
               >
-                {isZh ? '垂直纵向长图' : 'Vertical Stack'}
+                {isRu ? 'Вертикальная стопка' : isZh ? '垂直纵向长图' : 'Vertical Stack'}
               </button>
               <button
                 type="button"
@@ -225,12 +226,12 @@ export function OrganizeToolOptions({
                     : 'border-border/60 hover:bg-muted/50'
                 }`}
               >
-                {isZh ? '水平横向长图' : 'Horizontal Strip'}
+                {isRu ? 'Горизонтальная лента' : isZh ? '水平横向长图' : 'Horizontal Strip'}
               </button>
             </div>
             <div className="space-y-1.5 pt-2">
               <div className="flex justify-between text-xs">
-                <span>{isZh ? '页面间距' : 'Page Spacing'}</span>
+                <span>{isRu ? 'Промежуток между страницами' : isZh ? '页面间距' : 'Page Spacing'}</span>
                 <span className="font-semibold text-primary">{spacing} pt</span>
               </div>
               <input
@@ -243,7 +244,7 @@ export function OrganizeToolOptions({
               />
             </div>
             <div className="flex items-center justify-between pt-2 text-xs">
-              <span>{isZh ? '画板底色' : 'Background Color'}</span>
+              <span>{isRu ? 'Цвет фона' : isZh ? '画板底色' : 'Background Color'}</span>
               <div className="flex items-center gap-2">
                 <input
                   type="color"
@@ -269,11 +270,11 @@ export function OrganizeToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '网格行列设置' : 'Grid Dimensions'}
+              {isRu ? 'Размер сетки' : isZh ? '网格行列设置' : 'Grid Dimensions'}
             </label>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs text-muted-foreground block mb-1">{isZh ? '行数 (Rows)' : 'Rows'}</label>
+                <label className="text-xs text-muted-foreground block mb-1">{isRu ? 'Ряды' : isZh ? '行数 (Rows)' : 'Rows'}</label>
                 <input
                   type="number"
                   min="1"
@@ -284,7 +285,7 @@ export function OrganizeToolOptions({
                 />
               </div>
               <div>
-                <label className="text-xs text-muted-foreground block mb-1">{isZh ? '列数 (Cols)' : 'Cols'}</label>
+                <label className="text-xs text-muted-foreground block mb-1">{isRu ? 'Колонки' : isZh ? '列数 (Cols)' : 'Cols'}</label>
                 <input
                   type="number"
                   min="1"
@@ -297,7 +298,7 @@ export function OrganizeToolOptions({
             </div>
             <div className="space-y-1.5 pt-2">
               <div className="flex justify-between text-xs">
-                <span>{isZh ? '页边距' : 'Page Margin'}</span>
+                <span>{isRu ? 'Поля страницы' : isZh ? '页边距' : 'Page Margin'}</span>
                 <span className="font-semibold text-primary">{margin} pt</span>
               </div>
               <input
@@ -311,7 +312,7 @@ export function OrganizeToolOptions({
             </div>
             <div className="space-y-1.5 pt-2">
               <div className="flex justify-between text-xs">
-                <span>{isZh ? '单元格间距' : 'Grid Spacing'}</span>
+                <span>{isRu ? 'Промежуток сетки' : isZh ? '单元格间距' : 'Grid Spacing'}</span>
                 <span className="font-semibold text-primary">{spacing} pt</span>
               </div>
               <input
@@ -339,14 +340,14 @@ export function OrganizeToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '小册子装订拼版' : 'Booklet Layout'}
+              {isRu ? 'Раскладка брошюры' : isZh ? '小册子装订拼版' : 'Booklet Layout'}
             </label>
             <div className="space-y-2">
-              <label className="text-xs text-muted-foreground block">{isZh ? '拼版格式' : 'Grid Mode'}</label>
+              <label className="text-xs text-muted-foreground block">{isRu ? 'Сетка' : isZh ? '拼版格式' : 'Grid Mode'}</label>
               <div className="grid grid-cols-2 gap-2">
                 {[
-                  { id: '1x2', label: isZh ? '1x2 骑马订 (双页并排)' : '1x2 Saddle Stitch' },
-                  { id: '2x2', label: isZh ? '2x2 四联微型折页' : '2x2 Mini Folio' },
+                  { id: '1x2', label: isRu ? '1×2 на скобу' : isZh ? '1x2 骑马订 (双页并排)' : '1x2 Saddle Stitch' },
+                  { id: '2x2', label: isRu ? '2×2 мини-фолио' : isZh ? '2x2 四联微型折页' : '2x2 Mini Folio' },
                 ].map((m) => (
                   <button
                     key={m.id}
@@ -365,7 +366,7 @@ export function OrganizeToolOptions({
             </div>
             <div className="grid grid-cols-2 gap-3 pt-2">
               <div>
-                <label className="text-xs text-muted-foreground block mb-1">{isZh ? '纸张尺寸' : 'Paper Size'}</label>
+                <label className="text-xs text-muted-foreground block mb-1">{isRu ? 'Размер бумаги' : isZh ? '纸张尺寸' : 'Paper Size'}</label>
                 <select
                   value={paperSize}
                   onChange={(e) => onChange('paperSize', e.target.value)}
@@ -377,20 +378,20 @@ export function OrganizeToolOptions({
                 </select>
               </div>
               <div>
-                <label className="text-xs text-muted-foreground block mb-1">{isZh ? '装订纸张方向' : 'Orientation'}</label>
+                <label className="text-xs text-muted-foreground block mb-1">{isRu ? 'Ориентация' : isZh ? '装订纸张方向' : 'Orientation'}</label>
                 <select
                   value={orientation}
                   onChange={(e) => onChange('orientation', e.target.value)}
                   className="w-full px-2 py-1.5 text-xs rounded-lg border border-border bg-background"
                 >
-                  <option value="landscape">{isZh ? '横向 (推荐)' : 'Landscape'}</option>
-                  <option value="portrait">{isZh ? '纵向' : 'Portrait'}</option>
+                  <option value="landscape">{isRu ? 'Альбомная' : isZh ? '横向 (推荐)' : 'Landscape'}</option>
+                  <option value="portrait">{isRu ? 'Книжная' : isZh ? '纵向' : 'Portrait'}</option>
                 </select>
               </div>
             </div>
             <div className="space-y-1.5 pt-2">
               <div className="flex justify-between text-xs">
-                <span>{isZh ? '装订缝留白 (Padding)' : 'Gutter Padding'}</span>
+                <span>{isRu ? 'Отступ у корешка' : isZh ? '装订缝留白 (Padding)' : 'Gutter Padding'}</span>
                 <span className="font-semibold text-primary">{padding} pt</span>
               </div>
               <input
@@ -416,34 +417,34 @@ export function OrganizeToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '证件照平铺冲印拼版' : 'Photo Prepress Tiling'}
+              {isRu ? 'Раскладка фото для печати' : isZh ? '证件照平铺冲印拼版' : 'Photo Prepress Tiling'}
             </label>
             <div className="space-y-2">
-              <label className="text-xs text-muted-foreground">{isZh ? '照片规格' : 'Photo Spec'}</label>
+              <label className="text-xs text-muted-foreground">{isRu ? 'Формат фото' : isZh ? '照片规格' : 'Photo Spec'}</label>
               <select
                 value={photoSpec}
                 onChange={(e) => onChange('photoSpec', e.target.value)}
                 className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-border bg-background"
               >
-                <option value="1-inch">{isZh ? '1寸证件照 (25×35mm)' : '1 Inch (25×35mm)'}</option>
-                <option value="2-inch">{isZh ? '2寸证件照 (35×49mm)' : '2 Inch (35×49mm)'}</option>
-                <option value="passport">{isZh ? '护照/签证标准 (33×48mm)' : 'Passport (33×48mm)'}</option>
+                <option value="1-inch">{isRu ? '1 дюйм (25×35 мм)' : isZh ? '1寸证件照 (25×35mm)' : '1 Inch (25×35mm)'}</option>
+                <option value="2-inch">{isRu ? '2 дюйма (35×49 мм)' : isZh ? '2寸证件照 (35×49mm)' : '2 Inch (35×49mm)'}</option>
+                <option value="passport">{isRu ? 'Паспорт (33×48 мм)' : isZh ? '护照/签证标准 (33×48mm)' : 'Passport (33×48mm)'}</option>
               </select>
             </div>
             <div className="space-y-2">
-              <label className="text-xs text-muted-foreground">{isZh ? '冲印相纸规格' : 'Photo Paper'}</label>
+              <label className="text-xs text-muted-foreground">{isRu ? 'Фотобумага' : isZh ? '冲印相纸规格' : 'Photo Paper'}</label>
               <select
                 value={paperSize}
                 onChange={(e) => onChange('paperSize', e.target.value)}
                 className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-border bg-background"
               >
-                <option value="6-inch">{isZh ? '6寸相纸 (102×152mm)' : '6 Inch Paper'}</option>
-                <option value="a4">{isZh ? 'A4 照片纸' : 'A4 Photo Paper'}</option>
+                <option value="6-inch">{isRu ? 'Фотобумага 6"' : isZh ? '6寸相纸 (102×152mm)' : '6 Inch Paper'}</option>
+                <option value="a4">{isRu ? 'Фотобумага A4' : isZh ? 'A4 照片纸' : 'A4 Photo Paper'}</option>
               </select>
             </div>
             <div className="space-y-1.5 pt-2">
               <div className="flex justify-between text-xs">
-                <span>{isZh ? '裁切线间距' : 'Cutting Gap'}</span>
+                <span>{isRu ? 'Промежуток для резки' : isZh ? '裁切线间距' : 'Cutting Gap'}</span>
                 <span className="font-semibold text-primary">{gapPt} pt</span>
               </div>
               <input
@@ -471,11 +472,11 @@ export function OrganizeToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '无损切片裁剪范围' : 'Lossless Slicer Area'}
+              {isRu ? 'Область вырезания' : isZh ? '无损切片裁剪范围' : 'Lossless Slicer Area'}
             </label>
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '水平起点 (X)' : 'Slice X'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'X фрагмента' : isZh ? '水平起点 (X)' : 'Slice X'}</label>
                 <input
                   type="number"
                   step="0.05"
@@ -487,7 +488,7 @@ export function OrganizeToolOptions({
                 />
               </div>
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '垂直起点 (Y)' : 'Slice Y'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Y фрагмента' : isZh ? '垂直起点 (Y)' : 'Slice Y'}</label>
                 <input
                   type="number"
                   step="0.05"
@@ -499,7 +500,7 @@ export function OrganizeToolOptions({
                 />
               </div>
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '切片宽度比例' : 'Slice Width'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Ширина фрагмента' : isZh ? '切片宽度比例' : 'Slice Width'}</label>
                 <input
                   type="number"
                   step="0.05"
@@ -511,7 +512,7 @@ export function OrganizeToolOptions({
                 />
               </div>
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '切片高度比例' : 'Slice Height'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Высота фрагмента' : isZh ? '切片高度比例' : 'Slice Height'}</label>
                 <input
                   type="number"
                   step="0.05"
@@ -529,27 +530,27 @@ export function OrganizeToolOptions({
     }
 
     case 'passport-id-composer': {
-      const watermark = options.watermark || (isZh ? '仅供业务办理' : 'For Official Use Only');
+      const watermark = options.watermark || (isRu ? 'Только для служебного пользования' : isZh ? '仅供业务办理' : 'For Official Use Only');
       const layout = options.layout || 'single-page';
 
       return (
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '证件拼排参数' : 'ID Composer Options'}
+              {isRu ? 'Параметры копии документа' : isZh ? '证件拼排参数' : 'ID Composer Options'}
             </label>
             <div className="space-y-1.5">
-              <label className="text-xs text-foreground font-medium">{isZh ? '防滥用专属水印' : 'Watermark Text'}</label>
+              <label className="text-xs text-foreground font-medium">{isRu ? 'Текст водяного знака' : isZh ? '防滥用专属水印' : 'Watermark Text'}</label>
               <input
                 type="text"
                 value={watermark}
                 onChange={(e) => onChange('watermark', e.target.value)}
-                placeholder={isZh ? '如: 仅供办理XX业务使用' : 'e.g. FOR COPY ONLY'}
+                placeholder={isRu ? 'например, ТОЛЬКО ДЛЯ КОПИИ' : isZh ? '如: 仅供办理XX业务使用' : 'e.g. FOR COPY ONLY'}
                 className="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background"
               />
             </div>
             <div className="space-y-1.5 pt-1">
-              <label className="text-xs text-muted-foreground">{isZh ? '排版版面' : 'Layout Mode'}</label>
+              <label className="text-xs text-muted-foreground">{isRu ? 'Режим раскладки' : isZh ? '排版版面' : 'Layout Mode'}</label>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
@@ -560,7 +561,7 @@ export function OrganizeToolOptions({
                       : 'border-border/60 hover:bg-muted/50'
                   }`}
                 >
-                  {isZh ? '单页正反面同页' : 'Front & Back (1 Page)'}
+                  {isRu ? 'Лицевая и оборотная (1 страница)' : isZh ? '单页正反面同页' : 'Front & Back (1 Page)'}
                 </button>
                 <button
                   type="button"
@@ -571,7 +572,7 @@ export function OrganizeToolOptions({
                       : 'border-border/60 hover:bg-muted/50'
                   }`}
                 >
-                  {isZh ? '多卡片标准排列' : 'Multi-Cards Grid'}
+                  {isRu ? 'Сетка из нескольких карточек' : isZh ? '多卡片标准排列' : 'Multi-Cards Grid'}
                 </button>
               </div>
             </div>
@@ -588,11 +589,11 @@ export function OrganizeToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '双栏文献重排参数' : 'Two-Column Reflow'}
+              {isRu ? 'Перекомпоновка двух колонок' : isZh ? '双栏文献重排参数' : 'Two-Column Reflow'}
             </label>
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
-                <span>{isZh ? '中缝分栏位置' : 'Middle Gap Ratio'}</span>
+                <span>{isRu ? 'Ширина центрального промежутка' : isZh ? '中缝分栏位置' : 'Middle Gap Ratio'}</span>
                 <span className="font-semibold text-primary">{Math.round(middleGapRatio * 100)}%</span>
               </div>
               <input
@@ -606,7 +607,7 @@ export function OrganizeToolOptions({
               />
             </div>
             <div className="pt-2 flex items-center justify-between text-xs">
-              <span>{isZh ? '横向优先阅读流' : 'Horizontal Reading Flow'}</span>
+              <span>{isRu ? 'Горизонтальное чтение' : isZh ? '横向优先阅读流' : 'Horizontal Reading Flow'}</span>
               <input
                 type="checkbox"
                 checked={horizontalReading}
@@ -631,14 +632,14 @@ export function OrganizeToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '书脊厚度装订计算器' : 'Spine Bookbinder'}
+              {isRu ? 'Расчёт корешка' : isZh ? '书脊厚度装订计算器' : 'Spine Bookbinder'}
             </label>
             <div className="p-3 rounded-lg bg-primary/10 border border-primary/20 flex justify-between items-center text-xs">
-              <span className="font-medium text-primary">{isZh ? '预计书脊厚度' : 'Estimated Spine Width'}:</span>
+              <span className="font-medium text-primary">{isRu ? 'Расчётная ширина корешка' : isZh ? '预计书脊厚度' : 'Estimated Spine Width'}:</span>
               <span className="font-mono text-base font-bold text-primary">{spineThicknessMm} mm</span>
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs text-foreground font-medium">{isZh ? '书名 (印于书脊)' : 'Book Title'}</label>
+              <label className="text-xs text-foreground font-medium">{isRu ? 'Название книги' : isZh ? '书名 (印于书脊)' : 'Book Title'}</label>
               <input
                 type="text"
                 value={bookTitle}
@@ -648,7 +649,7 @@ export function OrganizeToolOptions({
             </div>
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '内页总页数' : 'Page Count'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Количество страниц' : isZh ? '内页总页数' : 'Page Count'}</label>
                 <input
                   type="number"
                   min="4"
@@ -658,16 +659,16 @@ export function OrganizeToolOptions({
                 />
               </div>
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '纸张克重 (GSM)' : 'Paper GSM'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Плотность бумаги' : isZh ? '纸张克重 (GSM)' : 'Paper GSM'}</label>
                 <select
                   value={paperGsm}
                   onChange={(e) => onChange('paperGsm', parseInt(e.target.value) || 80)}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-border bg-background"
                 >
-                  <option value={70}>{isZh ? '70g 普通道林纸' : '70 GSM Woodfree'}</option>
-                  <option value={80}>{isZh ? '80g 标准复印纸' : '80 GSM Standard'}</option>
-                  <option value={100}>{isZh ? '100g 加厚纸' : '100 GSM Heavyweight'}</option>
-                  <option value={120}>{isZh ? '120g 铜版纸' : '120 GSM Coated'}</option>
+                  <option value={70}>{isRu ? '70 г/м² офсетная' : isZh ? '70g 普通道林纸' : '70 GSM Woodfree'}</option>
+                  <option value={80}>{isRu ? '80 г/м² стандартная' : isZh ? '80g 标准复印纸' : '80 GSM Standard'}</option>
+                  <option value={100}>{isRu ? '100 г/м² плотная' : isZh ? '100g 加厚纸' : '100 GSM Heavyweight'}</option>
+                  <option value={120}>{isRu ? '120 г/м² мелованная' : isZh ? '120g 铜版纸' : '120 GSM Coated'}</option>
                 </select>
               </div>
             </div>
@@ -684,10 +685,10 @@ export function OrganizeToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '统一页面尺寸参数' : 'Uniform Page Resizer'}
+              {isRu ? 'Единый размер страниц' : isZh ? '统一页面尺寸参数' : 'Uniform Page Resizer'}
             </label>
             <div className="space-y-1.5">
-              <label className="text-xs text-muted-foreground">{isZh ? '目标标准尺寸' : 'Target Size'}</label>
+              <label className="text-xs text-muted-foreground">{isRu ? 'Целевой размер' : isZh ? '目标标准尺寸' : 'Target Size'}</label>
               <select
                 value={targetSize}
                 onChange={(e) => onChange('targetSize', e.target.value)}
@@ -700,12 +701,12 @@ export function OrganizeToolOptions({
               </select>
             </div>
             <div className="space-y-1.5 pt-1">
-              <label className="text-xs text-muted-foreground">{isZh ? '缩放适配模式' : 'Scale Mode'}</label>
+              <label className="text-xs text-muted-foreground">{isRu ? 'Режим масштабирования' : isZh ? '缩放适配模式' : 'Scale Mode'}</label>
               <div className="grid grid-cols-3 gap-2">
                 {[
-                  { id: 'fit', label: isZh ? '保持比例居中' : 'Fit (Preserve)' },
-                  { id: 'fill', label: isZh ? '裁剪填满' : 'Fill' },
-                  { id: 'stretch', label: isZh ? '直接拉伸' : 'Stretch' },
+                  { id: 'fit', label: isRu ? 'Вписать (с пропорциями)' : isZh ? '保持比例居中' : 'Fit (Preserve)' },
+                  { id: 'fill', label: isRu ? 'Заполнить' : isZh ? '裁剪填满' : 'Fill' },
+                  { id: 'stretch', label: isRu ? 'Растянуть' : isZh ? '直接拉伸' : 'Stretch' },
                 ].map((s) => (
                   <button
                     key={s.id}
@@ -736,15 +737,15 @@ export function OrganizeToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '随笔画板扩展区' : 'Scratchpad Extension'}
+              {isRu ? 'Поле для заметок' : isZh ? '随笔画板扩展区' : 'Scratchpad Extension'}
             </label>
             <div className="space-y-1.5">
-              <label className="text-xs text-muted-foreground">{isZh ? '附加位置' : 'Position'}</label>
+              <label className="text-xs text-muted-foreground">{isRu ? 'Положение' : isZh ? '附加位置' : 'Position'}</label>
               <div className="grid grid-cols-3 gap-2">
                 {[
-                  { id: 'right', label: isZh ? '右侧附加' : 'Right' },
-                  { id: 'left', label: isZh ? '左侧附加' : 'Left' },
-                  { id: 'bottom', label: isZh ? '底部附加' : 'Bottom' },
+                  { id: 'right', label: isRu ? 'Справа' : isZh ? '右侧附加' : 'Right' },
+                  { id: 'left', label: isRu ? 'Слева' : isZh ? '左侧附加' : 'Left' },
+                  { id: 'bottom', label: isRu ? 'Снизу' : isZh ? '底部附加' : 'Bottom' },
                 ].map((p) => (
                   <button
                     key={p.id}
@@ -762,13 +763,13 @@ export function OrganizeToolOptions({
               </div>
             </div>
             <div className="space-y-1.5 pt-2">
-              <label className="text-xs text-muted-foreground">{isZh ? '底纹网格类型' : 'Grid Type'}</label>
+              <label className="text-xs text-muted-foreground">{isRu ? 'Тип разметки' : isZh ? '底纹网格类型' : 'Grid Type'}</label>
               <div className="grid grid-cols-2 gap-2">
                 {[
-                  { id: 'grid', label: isZh ? '方格纸' : 'Square Grid' },
-                  { id: 'dots', label: isZh ? '点阵纸' : 'Dot Matrix' },
-                  { id: 'lines', label: isZh ? '横线纸' : 'Ruled Lines' },
-                  { id: 'blank', label: isZh ? '纯白空白' : 'Blank' },
+                  { id: 'grid', label: isRu ? 'Клетка' : isZh ? '方格纸' : 'Square Grid' },
+                  { id: 'dots', label: isRu ? 'Точки' : isZh ? '点阵纸' : 'Dot Matrix' },
+                  { id: 'lines', label: isRu ? 'Линейка' : isZh ? '横线纸' : 'Ruled Lines' },
+                  { id: 'blank', label: isRu ? 'Пусто' : isZh ? '纯白空白' : 'Blank' },
                 ].map((g) => (
                   <button
                     key={g.id}
@@ -787,7 +788,7 @@ export function OrganizeToolOptions({
             </div>
             <div className="space-y-1.5 pt-2">
               <div className="flex justify-between text-xs">
-                <span>{isZh ? '扩展区宽度 (pt)' : 'Pad Width (pt)'}</span>
+                <span>{isRu ? 'Ширина поля (pt)' : isZh ? '扩展区宽度 (pt)' : 'Pad Width (pt)'}</span>
                 <span className="font-semibold text-primary">{padSize} pt</span>
               </div>
               <input
@@ -805,7 +806,7 @@ export function OrganizeToolOptions({
     }
 
     case 'table-of-contents': {
-      const title = options.title || (isZh ? '目 录' : 'Table of Contents');
+      const title = options.title || (isRu ? 'Оглавление' : isZh ? '目 录' : 'Table of Contents');
       const fontSize = options.fontSize ?? 12;
       const fontFamily = options.fontFamily || 'helv';
       const addBookmark = options.addBookmark ?? true;
@@ -814,10 +815,10 @@ export function OrganizeToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '目录生成选项' : 'Table of Contents'}
+              {isRu ? 'Оглавление' : isZh ? '目录生成选项' : 'Table of Contents'}
             </label>
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-foreground">{isZh ? '目录标题' : 'TOC Title'}</label>
+              <label className="text-xs font-medium text-foreground">{isRu ? 'Заголовок оглавления' : isZh ? '目录标题' : 'TOC Title'}</label>
               <input
                 type="text"
                 value={title}
@@ -827,19 +828,19 @@ export function OrganizeToolOptions({
             </div>
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '字体系列' : 'Font'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Шрифт' : isZh ? '字体系列' : 'Font'}</label>
                 <select
                   value={fontFamily}
                   onChange={(e) => onChange('fontFamily', e.target.value)}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-border bg-background"
                 >
-                  <option value="helv">{isZh ? 'Helvetica / 微软雅黑' : 'Helvetica / Sans-Serif'}</option>
-                  <option value="times">{isZh ? 'Times New Roman / 宋体' : 'Times New Roman / Serif'}</option>
-                  <option value="courier">{isZh ? 'Courier 等宽' : 'Courier Monospace'}</option>
+                  <option value="helv">{isRu ? 'Helvetica / без засечек' : isZh ? 'Helvetica / 微软雅黑' : 'Helvetica / Sans-Serif'}</option>
+                  <option value="times">{isRu ? 'Times New Roman / с засечками' : isZh ? 'Times New Roman / 宋体' : 'Times New Roman / Serif'}</option>
+                  <option value="courier">{isRu ? 'Courier / моноширинный' : isZh ? 'Courier 等宽' : 'Courier Monospace'}</option>
                 </select>
               </div>
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '正文字号' : 'Font Size'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Размер шрифта' : isZh ? '正文字号' : 'Font Size'}</label>
                 <input
                   type="number"
                   min="9"
@@ -851,7 +852,7 @@ export function OrganizeToolOptions({
               </div>
             </div>
             <div className="pt-2 flex items-center justify-between text-xs">
-              <span>{isZh ? '同步生成 PDF 侧边栏书签' : 'Generate PDF Outline Bookmark'}</span>
+              <span>{isRu ? 'Создать закладки PDF' : isZh ? '同步生成 PDF 侧边栏书签' : 'Generate PDF Outline Bookmark'}</span>
               <input
                 type="checkbox"
                 checked={addBookmark}
@@ -873,21 +874,21 @@ export function OrganizeToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '添加书签/大纲项' : 'Add Bookmark'}
+              {isRu ? 'Добавить закладку' : isZh ? '添加书签/大纲项' : 'Add Bookmark'}
             </label>
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-foreground">{isZh ? '书签名称' : 'Bookmark Title'}</label>
+              <label className="text-xs font-medium text-foreground">{isRu ? 'Название закладки' : isZh ? '书签名称' : 'Bookmark Title'}</label>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => onChange('title', e.target.value)}
-                placeholder={isZh ? '例如: 第一章 绪论' : 'e.g. Chapter 1'}
+                placeholder={isRu ? 'например, Глава 1' : isZh ? '例如: 第一章 绪论' : 'e.g. Chapter 1'}
                 className="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background"
               />
             </div>
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '目标页码' : 'Target Page'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Целевая страница' : isZh ? '目标页码' : 'Target Page'}</label>
                 <input
                   type="number"
                   min="1"
@@ -898,15 +899,15 @@ export function OrganizeToolOptions({
                 />
               </div>
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '层级深度' : 'Level'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Уровень' : isZh ? '层级深度' : 'Level'}</label>
                 <select
                   value={level}
                   onChange={(e) => onChange('level', parseInt(e.target.value) || 1)}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-border bg-background"
                 >
-                  <option value={1}>{isZh ? '1级大纲 (章)' : 'Level 1'}</option>
-                  <option value={2}>{isZh ? '2级大纲 (节)' : 'Level 2'}</option>
-                  <option value={3}>{isZh ? '3级大纲 (小节)' : 'Level 3'}</option>
+                  <option value={1}>{isRu ? 'Уровень 1' : isZh ? '1级大纲 (章)' : 'Level 1'}</option>
+                  <option value={2}>{isRu ? 'Уровень 2' : isZh ? '2级大纲 (节)' : 'Level 2'}</option>
+                  <option value={3}>{isRu ? 'Уровень 3' : isZh ? '3级大纲 (小节)' : 'Level 3'}</option>
                 </select>
               </div>
             </div>
@@ -926,11 +927,11 @@ export function OrganizeToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '编辑 PDF 元数据' : 'Edit PDF Metadata'}
+              {isRu ? 'Изменить метаданные PDF' : isZh ? '编辑 PDF 元数据' : 'Edit PDF Metadata'}
             </label>
             <div className="space-y-2 text-xs">
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '文档标题 (Title)' : 'Title'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Название' : isZh ? '文档标题 (Title)' : 'Title'}</label>
                 <input
                   type="text"
                   value={title}
@@ -939,7 +940,7 @@ export function OrganizeToolOptions({
                 />
               </div>
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '作者 (Author)' : 'Author'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Автор' : isZh ? '作者 (Author)' : 'Author'}</label>
                 <input
                   type="text"
                   value={author}
@@ -948,7 +949,7 @@ export function OrganizeToolOptions({
                 />
               </div>
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '主题描述 (Subject)' : 'Subject'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Тема' : isZh ? '主题描述 (Subject)' : 'Subject'}</label>
                 <input
                   type="text"
                   value={subject}
@@ -957,7 +958,7 @@ export function OrganizeToolOptions({
                 />
               </div>
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '关键词 (Keywords, 逗号分隔)' : 'Keywords'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Ключевые слова' : isZh ? '关键词 (Keywords, 逗号分隔)' : 'Keywords'}</label>
                 <input
                   type="text"
                   value={keywords}
@@ -966,7 +967,7 @@ export function OrganizeToolOptions({
                 />
               </div>
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '创建工具 (Creator)' : 'Creator'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Программа-создатель' : isZh ? '创建工具 (Creator)' : 'Creator'}</label>
                 <input
                   type="text"
                   value={creator}
@@ -990,17 +991,17 @@ export function OrganizeToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '页面组织与排序参数' : 'Page Organization Settings'}
+              {isRu ? 'Настройки упорядочивания страниц' : isZh ? '页面组织与排序参数' : 'Page Organization Settings'}
             </label>
             <div className="space-y-2">
-              <label className="text-xs font-medium text-foreground block">{isZh ? '页面重排顺序' : 'Page Reorder Sequence'}</label>
+              <label className="text-xs font-medium text-foreground block">{isRu ? 'Порядок страниц' : isZh ? '页面重排顺序' : 'Page Reorder Sequence'}</label>
               <div className="grid grid-cols-2 gap-1.5 text-xs">
                 {[
-                  { id: 'original', label: isZh ? '保持原序' : 'Original Order' },
-                  { id: 'reverse', label: isZh ? '逆序倒排' : 'Reverse All' },
-                  { id: 'odd-first', label: isZh ? '奇数页在前' : 'Odd Pages First' },
-                  { id: 'even-first', label: isZh ? '偶数页在前' : 'Even Pages First' },
-                  { id: 'custom', label: isZh ? '自定义序列' : 'Custom Sequence' },
+                  { id: 'original', label: isRu ? 'Исходный порядок' : isZh ? '保持原序' : 'Original Order' },
+                  { id: 'reverse', label: isRu ? 'Обратный порядок' : isZh ? '逆序倒排' : 'Reverse All' },
+                  { id: 'odd-first', label: isRu ? 'Сначала нечётные' : isZh ? '奇数页在前' : 'Odd Pages First' },
+                  { id: 'even-first', label: isRu ? 'Сначала чётные' : isZh ? '偶数页在前' : 'Even Pages First' },
+                  { id: 'custom', label: isRu ? 'Свой порядок' : isZh ? '自定义序列' : 'Custom Sequence' },
                 ].map((m) => (
                   <button
                     key={m.id}
@@ -1022,7 +1023,7 @@ export function OrganizeToolOptions({
                     type="text"
                     value={customOrder}
                     onChange={(e) => onChange('customOrder', e.target.value)}
-                    placeholder={isZh ? '如 1, 3, 2, 5, 4 或 1-3, 5' : 'e.g. 1, 3, 2, 5, 4 or 1-3, 5'}
+                    placeholder={isRu ? 'например, 1, 3, 2, 5, 4 или 1-3, 5' : isZh ? '如 1, 3, 2, 5, 4 或 1-3, 5' : 'e.g. 1, 3, 2, 5, 4 or 1-3, 5'}
                     className="w-full px-3 py-1.5 text-xs rounded-lg border border-border bg-background"
                   />
                 </div>
@@ -1031,25 +1032,25 @@ export function OrganizeToolOptions({
 
             <div className="grid grid-cols-2 gap-3 text-xs pt-1">
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '统一旋转页面' : 'Rotate All Pages'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Повернуть все страницы' : isZh ? '统一旋转页面' : 'Rotate All Pages'}</label>
                 <select
                   value={rotateAll}
                   onChange={(e) => onChange('rotateAll', parseInt(e.target.value, 10) || 0)}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-border bg-background"
                 >
-                  <option value={0}>{isZh ? '不旋转 (0°)' : 'No Rotation (0°)'}</option>
-                  <option value={90}>{isZh ? '顺时针 90°' : 'Clockwise 90°'}</option>
-                  <option value={180}>{isZh ? '旋转 180°' : 'Rotate 180°'}</option>
-                  <option value={270}>{isZh ? '逆时针 90° (270°)' : 'Counter-Clockwise 90°'}</option>
+                  <option value={0}>{isRu ? 'Без поворота (0°)' : isZh ? '不旋转 (0°)' : 'No Rotation (0°)'}</option>
+                  <option value={90}>{isRu ? 'По часовой 90°' : isZh ? '顺时针 90°' : 'Clockwise 90°'}</option>
+                  <option value={180}>{isRu ? 'Повернуть на 180°' : isZh ? '旋转 180°' : 'Rotate 180°'}</option>
+                  <option value={270}>{isRu ? 'Против часовой 90°' : isZh ? '逆时针 90° (270°)' : 'Counter-Clockwise 90°'}</option>
                 </select>
               </div>
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '剔除页码 (可选)' : 'Delete Pages (Optional)'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Удалить страницы (необязательно)' : isZh ? '剔除页码 (可选)' : 'Delete Pages (Optional)'}</label>
                 <input
                   type="text"
                   value={deletePages}
                   onChange={(e) => onChange('deletePages', e.target.value)}
-                  placeholder={isZh ? '如 2, 4' : 'e.g. 2, 4'}
+                  placeholder={isRu ? 'например, 2, 4' : isZh ? '如 2, 4' : 'e.g. 2, 4'}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-border bg-background"
                 />
               </div>
@@ -1069,11 +1070,11 @@ export function OrganizeToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '多功能综合任务流水线' : 'Multi-Task Batch Pipeline'}
+              {isRu ? 'Пакетная обработка в несколько шагов' : isZh ? '多功能综合任务流水线' : 'Multi-Task Batch Pipeline'}
             </label>
             <div className="space-y-2 text-xs">
               <label className="flex items-center justify-between p-2 rounded-lg border border-border/50 hover:bg-muted/40 cursor-pointer">
-                <span>{isZh ? '页面序列逆向倒序翻转' : 'Reverse Page Sequence'}</span>
+                <span>{isRu ? 'Обратный порядок страниц' : isZh ? '页面序列逆向倒序翻转' : 'Reverse Page Sequence'}</span>
                 <input
                   type="checkbox"
                   checked={reversePages}
@@ -1082,7 +1083,7 @@ export function OrganizeToolOptions({
                 />
               </label>
               <label className="flex items-center justify-between p-2 rounded-lg border border-border/50 hover:bg-muted/40 cursor-pointer">
-                <span>{isZh ? '智能识别并剔除纯空白页' : 'Auto-Strip Blank Pages'}</span>
+                <span>{isRu ? 'Автоудаление пустых страниц' : isZh ? '智能识别并剔除纯空白页' : 'Auto-Strip Blank Pages'}</span>
                 <input
                   type="checkbox"
                   checked={stripBlank}
@@ -1094,28 +1095,28 @@ export function OrganizeToolOptions({
 
             <div className="grid grid-cols-2 gap-3 text-xs pt-1">
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '批量旋转' : 'Batch Rotate'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Пакетный поворот' : isZh ? '批量旋转' : 'Batch Rotate'}</label>
                 <select
                   value={batchRotate}
                   onChange={(e) => onChange('batchRotate', parseInt(e.target.value, 10) || 0)}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-border bg-background"
                 >
-                  <option value={0}>{isZh ? '保持角度 (0°)' : 'Keep Angle (0°)'}</option>
+                  <option value={0}>{isRu ? 'Без поворота (0°)' : isZh ? '保持角度 (0°)' : 'Keep Angle (0°)'}</option>
                   <option value={90}>+90°</option>
                   <option value={180}>180°</option>
                   <option value={270}>+270° (-90°)</option>
                 </select>
               </div>
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '插入空白隔离页' : 'Insert Blank Pages'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Вставить пустые страницы' : isZh ? '插入空白隔离页' : 'Insert Blank Pages'}</label>
                 <select
                   value={insertBlank}
                   onChange={(e) => onChange('insertBlank', e.target.value)}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-border bg-background"
                 >
-                  <option value="none">{isZh ? '不插入' : 'None'}</option>
-                  <option value="every-page">{isZh ? '每页之后插入' : 'After Every Page'}</option>
-                  <option value="at-end">{isZh ? '仅文档末尾追加' : 'At Document End'}</option>
+                  <option value="none">{isRu ? 'Нет' : isZh ? '不插入' : 'None'}</option>
+                  <option value="every-page">{isRu ? 'После каждой страницы' : isZh ? '每页之后插入' : 'After Every Page'}</option>
+                  <option value="at-end">{isRu ? 'В конец документа' : isZh ? '仅文档末尾追加' : 'At Document End'}</option>
                 </select>
               </div>
             </div>
@@ -1134,12 +1135,12 @@ export function OrganizeToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '自定义旋转参数' : 'Custom Rotation Settings'}
+              {isRu ? 'Настройки произвольного поворота' : isZh ? '自定义旋转参数' : 'Custom Rotation Settings'}
             </label>
 
             {/* Quick angle buttons */}
             <div className="space-y-1.5">
-              <label className="text-xs text-foreground font-medium">{isZh ? '快捷旋转预设' : 'Preset Angles'}</label>
+              <label className="text-xs text-foreground font-medium">{isRu ? 'Готовые углы' : isZh ? '快捷旋转预设' : 'Preset Angles'}</label>
               <div className="grid grid-cols-4 gap-1.5 text-xs">
                 {[90, 180, 270, 0].map((deg) => (
                   <button
@@ -1152,7 +1153,7 @@ export function OrganizeToolOptions({
                         : 'border-border text-muted-foreground hover:bg-muted'
                     }`}
                   >
-                    {deg === 0 ? (isZh ? '重置 0°' : 'Reset 0°') : `${deg}°`}
+                    {deg === 0 ? (isRu ? 'Сбросить 0°' : isZh ? '重置 0°' : 'Reset 0°') : `${deg}°`}
                   </button>
                 ))}
               </div>
@@ -1161,7 +1162,7 @@ export function OrganizeToolOptions({
             {/* Stepless Angle Slider */}
             <div className="space-y-1 pt-1">
               <div className="flex justify-between text-xs">
-                <span className="text-muted-foreground">{isZh ? '精确连续角度微调' : 'Fine-Tune Angle'}</span>
+                <span className="text-muted-foreground">{isRu ? 'Точный угол' : isZh ? '精确连续角度微调' : 'Fine-Tune Angle'}</span>
                 <span className="text-primary font-bold">{angle}°</span>
               </div>
               <input
@@ -1178,8 +1179,8 @@ export function OrganizeToolOptions({
             {/* Rotation Direction */}
             <div className="grid grid-cols-2 gap-2 text-xs pt-1">
               {[
-                { id: 'clockwise', label: isZh ? '顺时针 ↻' : 'Clockwise ↻' },
-                { id: 'counter-clockwise', label: isZh ? '逆时针 ↺' : 'Counter-Clockwise ↺' },
+                { id: 'clockwise', label: isRu ? 'По часовой ↻' : isZh ? '顺时针 ↻' : 'Clockwise ↻' },
+                { id: 'counter-clockwise', label: isRu ? 'Против часовой ↺' : isZh ? '逆时针 ↺' : 'Counter-Clockwise ↺' },
               ].map((d) => (
                 <button
                   key={d.id}
@@ -1198,13 +1199,13 @@ export function OrganizeToolOptions({
 
             {/* Rotation Scope */}
             <div className="space-y-1.5 pt-1">
-              <label className="text-xs text-foreground font-medium">{isZh ? '作用页面范围' : 'Apply Scope'}</label>
+              <label className="text-xs text-foreground font-medium">{isRu ? 'Применить к' : isZh ? '作用页面范围' : 'Apply Scope'}</label>
               <div className="grid grid-cols-2 gap-1.5 text-xs">
                 {[
-                  { id: 'all', label: isZh ? '所有页面' : 'All Pages' },
-                  { id: 'odd', label: isZh ? '仅奇数页' : 'Odd Pages Only' },
-                  { id: 'even', label: isZh ? '仅偶数页' : 'Even Pages Only' },
-                  { id: 'custom', label: isZh ? '自定义区间' : 'Custom Pages' },
+                  { id: 'all', label: isRu ? 'Все страницы' : isZh ? '所有页面' : 'All Pages' },
+                  { id: 'odd', label: isRu ? 'Только нечётные' : isZh ? '仅奇数页' : 'Odd Pages Only' },
+                  { id: 'even', label: isRu ? 'Только чётные' : isZh ? '仅偶数页' : 'Even Pages Only' },
+                  { id: 'custom', label: isRu ? 'Свои страницы' : isZh ? '自定义区间' : 'Custom Pages' },
                 ].map((s) => (
                   <button
                     key={s.id}
@@ -1226,7 +1227,7 @@ export function OrganizeToolOptions({
                     type="text"
                     value={customPages}
                     onChange={(e) => onChange('customPages', e.target.value)}
-                    placeholder={isZh ? '如 1-3, 5' : 'e.g. 1-3, 5'}
+                    placeholder={isRu ? 'например, 1-3, 5' : isZh ? '如 1-3, 5' : 'e.g. 1-3, 5'}
                     className="w-full px-3 py-1.5 text-xs rounded-lg border border-border bg-background"
                   />
                 </div>
@@ -1248,16 +1249,16 @@ export function OrganizeToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '覆叠与垫底图层参数' : 'Overlay & Underlay Settings'}
+              {isRu ? 'Настройки наложения и подложки' : isZh ? '覆叠与垫底图层参数' : 'Overlay & Underlay Settings'}
             </label>
 
             {/* Mode: Overlay vs Underlay */}
             <div className="space-y-1.5">
-              <label className="text-xs text-foreground font-medium">{isZh ? '图层合成位置' : 'Layer Placement'}</label>
+              <label className="text-xs text-foreground font-medium">{isRu ? 'Размещение слоя' : isZh ? '图层合成位置' : 'Layer Placement'}</label>
               <div className="grid grid-cols-2 gap-2 text-xs">
                 {[
-                  { id: 'overlay', label: isZh ? '前景覆叠 (印章/公文头)' : 'Foreground Overlay' },
-                  { id: 'underlay', label: isZh ? '背景垫底 (底纹/暗记)' : 'Background Underlay' },
+                  { id: 'overlay', label: isRu ? 'Поверх (наложение)' : isZh ? '前景覆叠 (印章/公文头)' : 'Foreground Overlay' },
+                  { id: 'underlay', label: isRu ? 'Под (подложка)' : isZh ? '背景垫底 (底纹/暗记)' : 'Background Underlay' },
                 ].map((m) => (
                   <button
                     key={m.id}
@@ -1278,7 +1279,7 @@ export function OrganizeToolOptions({
             {/* Opacity slider */}
             <div className="space-y-1 pt-1">
               <div className="flex justify-between text-xs">
-                <span className="text-muted-foreground">{isZh ? '图层不透明度' : 'Layer Opacity'}</span>
+                <span className="text-muted-foreground">{isRu ? 'Непрозрачность слоя' : isZh ? '图层不透明度' : 'Layer Opacity'}</span>
                 <span className="text-primary font-bold">{opacity}%</span>
               </div>
               <input
@@ -1295,7 +1296,7 @@ export function OrganizeToolOptions({
             {/* Scale slider */}
             <div className="space-y-1 pt-1">
               <div className="flex justify-between text-xs">
-                <span className="text-muted-foreground">{isZh ? '图层缩放比例' : 'Layer Scale'}</span>
+                <span className="text-muted-foreground">{isRu ? 'Масштаб слоя' : isZh ? '图层缩放比例' : 'Layer Scale'}</span>
                 <span className="text-primary font-bold">{scale}%</span>
               </div>
               <input
@@ -1311,7 +1312,7 @@ export function OrganizeToolOptions({
 
             {/* Loop layer switch */}
             <label className="flex items-center justify-between p-2 rounded-lg border border-border/50 hover:bg-muted/40 cursor-pointer text-xs">
-              <span>{isZh ? '当覆叠层页数少于底本时循环覆叠' : 'Loop overlay if fewer pages'}</span>
+              <span>{isRu ? 'Повторять слой, если в нём меньше страниц' : isZh ? '当覆叠层页数少于底本时循环覆叠' : 'Loop overlay if fewer pages'}</span>
               <input
                 type="checkbox"
                 checked={loop}
@@ -1322,12 +1323,12 @@ export function OrganizeToolOptions({
 
             {/* Target page range */}
             <div className="space-y-1 pt-1">
-              <label className="text-xs text-foreground font-medium">{isZh ? '目标页面范围' : 'Target Page Scope'}</label>
+              <label className="text-xs text-foreground font-medium">{isRu ? 'Целевые страницы' : isZh ? '目标页面范围' : 'Target Page Scope'}</label>
               <input
                 type="text"
                 value={pageRange}
                 onChange={(e) => onChange('pageRange', e.target.value)}
-                placeholder={isZh ? '留空为全部，或如 1-5' : 'Empty for all, or e.g. 1-5'}
+                placeholder={isRu ? 'Пусто — все, или например 1-5' : isZh ? '留空为全部，或如 1-5' : 'Empty for all, or e.g. 1-5'}
                 className="w-full px-3 py-1.5 text-xs rounded-lg border border-border bg-background"
               />
             </div>
@@ -1346,17 +1347,17 @@ export function OrganizeToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '文档差异对比规则' : 'Document Comparison Rules'}
+              {isRu ? 'Правила сравнения документов' : isZh ? '文档差异对比规则' : 'Document Comparison Rules'}
             </label>
 
             {/* Comparison view mode */}
             <div className="space-y-1.5">
-              <label className="text-xs text-foreground font-medium">{isZh ? '对比呈现方式' : 'Diff Presentation Mode'}</label>
+              <label className="text-xs text-foreground font-medium">{isRu ? 'Режим показа различий' : isZh ? '对比呈现方式' : 'Diff Presentation Mode'}</label>
               <div className="grid grid-cols-3 gap-1.5 text-xs">
                 {[
-                  { id: 'side-by-side', label: isZh ? '并排对照' : 'Side-by-Side' },
-                  { id: 'overlay-heatmap', label: isZh ? '视觉热力' : 'Visual Overlay' },
-                  { id: 'summary-report', label: isZh ? '差异报告' : 'Diff Summary' },
+                  { id: 'side-by-side', label: isRu ? 'Рядом' : isZh ? '并排对照' : 'Side-by-Side' },
+                  { id: 'overlay-heatmap', label: isRu ? 'Наложение' : isZh ? '视觉热力' : 'Visual Overlay' },
+                  { id: 'summary-report', label: isRu ? 'Сводка различий' : isZh ? '差异报告' : 'Diff Summary' },
                 ].map((m) => (
                   <button
                     key={m.id}
@@ -1377,7 +1378,7 @@ export function OrganizeToolOptions({
             {/* Diff scopes */}
             <div className="space-y-2 text-xs pt-1">
               <label className="flex items-center justify-between p-2 rounded-lg border border-border/50 hover:bg-muted/40 cursor-pointer">
-                <span>{isZh ? '检测正文文字内容变动 (增删改)' : 'Compare Text Content (Add/Del/Mod)'}</span>
+                <span>{isRu ? 'Сравнивать текст (добавлено/удалено/изменено)' : isZh ? '检测正文文字内容变动 (增删改)' : 'Compare Text Content (Add/Del/Mod)'}</span>
                 <input
                   type="checkbox"
                   checked={checkText}
@@ -1386,7 +1387,7 @@ export function OrganizeToolOptions({
                 />
               </label>
               <label className="flex items-center justify-between p-2 rounded-lg border border-border/50 hover:bg-muted/40 cursor-pointer">
-                <span>{isZh ? '检测字体字号排版与样式变动' : 'Compare Typography & Formatting'}</span>
+                <span>{isRu ? 'Сравнивать шрифты и форматирование' : isZh ? '检测字体字号排版与样式变动' : 'Compare Typography & Formatting'}</span>
                 <input
                   type="checkbox"
                   checked={checkStyle}
@@ -1395,7 +1396,7 @@ export function OrganizeToolOptions({
                 />
               </label>
               <label className="flex items-center justify-between p-2 rounded-lg border border-border/50 hover:bg-muted/40 cursor-pointer">
-                <span>{isZh ? '自动忽略页眉页脚与动态页码' : 'Ignore Headers, Footers & Page Nums'}</span>
+                <span>{isRu ? 'Игнорировать колонтитулы и номера страниц' : isZh ? '自动忽略页眉页脚与动态页码' : 'Ignore Headers, Footers & Page Nums'}</span>
                 <input
                   type="checkbox"
                   checked={ignoreHeaderFooter}

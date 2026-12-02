@@ -50,6 +50,7 @@ interface BookmarkNode {
  */
 export function BookmarkTool({ className = '' }: BookmarkToolProps) {
   const isZh = useLocale().startsWith('zh');
+  const isRu = useLocale().startsWith('ru');
   const t = useTranslations('common');
   const tTools = useTranslations('tools');
 
@@ -837,7 +838,7 @@ export function BookmarkTool({ className = '' }: BookmarkToolProps) {
               <div className="flex flex-wrap justify-end gap-1">
                 {checkedCount > 0 && (
                   <Button variant="secondary" size="sm" onClick={handleMoveToRoot} disabled={isProcessing}>
-                    {isZh ? '将选中书签移至顶层' : 'Move selected to top level'}
+                    {isRu ? 'Переместить выбранные на верхний уровень' : isZh ? '将选中书签移至顶层' : 'Move selected to top level'}
                   </Button>
                 )}
                 {checkedCount > 0 && (
@@ -918,7 +919,7 @@ export function BookmarkTool({ className = '' }: BookmarkToolProps) {
                   handleDragEnd();
                 }}
               >
-                {isZh ? '拖到此处移至顶层末尾' : 'Drop here to move to the end of the top level'}
+                {isRu ? 'Отпустите здесь, чтобы переместить в конец верхнего уровня' : isZh ? '拖到此处移至顶层末尾' : 'Drop here to move to the end of the top level'}
               </div>
             )}
 
@@ -928,7 +929,7 @@ export function BookmarkTool({ className = '' }: BookmarkToolProps) {
                 {tTools('bookmark.hint') || 'Click a bookmark to preview its page. Use +/✎/× to add child, edit, or delete.'}
               </p>
               <p className="text-xs text-gray-500">
-                {isZh ? 'Shift+点击选择范围，Ctrl/Cmd+点击切换选择；拖动选中书签可批量整理，子书签会一同移动。' : 'Shift+click selects a range; Ctrl/Cmd+click toggles selection. Drag selected bookmarks together, including their children.'}
+                {isRu ? 'Shift+клик выделяет диапазон, Ctrl/Cmd+клик добавляет или снимает выделение. Перетаскивайте выбранные закладки вместе с вложенными.' : isZh ? 'Shift+点击选择范围，Ctrl/Cmd+点击切换选择；拖动选中书签可批量整理，子书签会一同移动。' : 'Shift+click selects a range; Ctrl/Cmd+click toggles selection. Drag selected bookmarks together, including their children.'}
               </p>
               <p className="text-xs text-blue-500 font-medium">
                 {tTools('bookmark.dragHint') || 'Drag and drop to reorder bookmarks.'}

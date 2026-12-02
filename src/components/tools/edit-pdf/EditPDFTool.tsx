@@ -190,7 +190,7 @@ export function EditPDFTool({ className = '' }: EditPDFToolProps) {
                 }`}
               >
                 <span>✦</span>
-                <span>{locale === 'zh' ? '直接编辑正文与图片' : 'Direct Content Edit'}</span>
+                <span>{locale === 'ru' ? 'Прямая правка содержимого' : locale === 'zh' ? '直接编辑正文与图片' : 'Direct Content Edit'}</span>
               </button>
               <button
                 type="button"
@@ -202,7 +202,7 @@ export function EditPDFTool({ className = '' }: EditPDFToolProps) {
                 }`}
               >
                 <span>✎</span>
-                <span>{locale === 'zh' ? '经典批注与涂鸦' : 'Classic Annotator'}</span>
+                <span>{locale === 'ru' ? 'Классические аннотации' : locale === 'zh' ? '经典批注与涂鸦' : 'Classic Annotator'}</span>
               </button>
             </div>
           </div>
@@ -260,7 +260,7 @@ export function EditPDFTool({ className = '' }: EditPDFToolProps) {
                   }`}
                 >
                   <span>✦</span>
-                  <span>{locale === 'zh' ? '直接编辑正文与图片' : 'Direct Content Edit'}</span>
+                  <span>{locale === 'ru' ? 'Прямая правка содержимого' : locale === 'zh' ? '直接编辑正文与图片' : 'Direct Content Edit'}</span>
                 </button>
                 <button
                   type="button"
@@ -272,7 +272,7 @@ export function EditPDFTool({ className = '' }: EditPDFToolProps) {
                   }`}
                 >
                   <span>✎</span>
-                  <span>{locale === 'zh' ? '经典批注与涂鸦' : 'Classic Annotator'}</span>
+                  <span>{locale === 'ru' ? 'Классические аннотации' : locale === 'zh' ? '经典批注与涂鸦' : 'Classic Annotator'}</span>
                 </button>
               </div>
 

@@ -17,11 +17,12 @@ export async function generateMetadata({ params }: StudioPageProps): Promise<Met
   const validLocale = locales.includes(locale as Locale) ? (locale as Locale) : 'en';
   const isZh = validLocale === 'zh';
 
+  const isRu = validLocale === 'ru';
   return generateBaseMetadata({
     locale: validLocale,
     path: '/studio',
-    title: isZh ? 'PDFCraft Studio - 紧凑一体化 PDF 编辑工作台' : 'PDFCraft Studio - All-in-One Compact PDF Editor Workspace',
-    description: isZh
+    title: isRu ? 'PDFCraft Studio — универсальная рабочая область для PDF' : isZh ? 'PDFCraft Studio - 紧凑一体化 PDF 编辑工作台' : 'PDFCraft Studio - All-in-One Compact PDF Editor Workspace',
+    description: isRu ? 'Компактная рабочая область для PDF: просмотр, редактирование, поворот, водяные знаки, сжатие и экспорт в одном окне без повторной загрузки.' : isZh
       ? '全新紧凑单视窗工作台：集中查看、就地链式编辑、旋转、水印、压缩与统一导出，无需反复上传跳转。'
       : 'Compact all-in-one PDF workspace: view, edit, rotate, watermark, compress, and export in a single view without re-uploading.',
   });

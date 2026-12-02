@@ -26,6 +26,7 @@ export function ImportAppendToolOptions({
   const validLocale = (locale as string) || 'en';
   const isZh = validLocale.toLowerCase().startsWith('zh');
 
+  const isRu = validLocale.toLowerCase().startsWith('ru');
   switch (toolId) {
     case 'markdown-to-pdf': {
       const pageSize = options.pageSize || 'a4';
@@ -37,11 +38,11 @@ export function ImportAppendToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? 'Markdown 转 PDF 排版参数' : 'Markdown to PDF Settings'}
+              {isRu ? 'Настройки Markdown в PDF' : isZh ? 'Markdown 转 PDF 排版参数' : 'Markdown to PDF Settings'}
             </label>
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '纸张规格' : 'Page Size'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Размер страницы' : isZh ? '纸张规格' : 'Page Size'}</label>
                 <select
                   value={pageSize}
                   onChange={(e) => onChange('pageSize', e.target.value)}
@@ -52,21 +53,21 @@ export function ImportAppendToolOptions({
                 </select>
               </div>
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '排版主题' : 'Theme'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Тема' : isZh ? '排版主题' : 'Theme'}</label>
                 <select
                   value={theme}
                   onChange={(e) => onChange('theme', e.target.value)}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-border bg-background"
                 >
-                  <option value="github">{isZh ? 'GitHub 风格' : 'GitHub Style'}</option>
-                  <option value="light">{isZh ? '极简白 (Minimal)' : 'Minimal Light'}</option>
-                  <option value="dark">{isZh ? '暗夜黑 (Dark)' : 'Midnight Dark'}</option>
+                  <option value="github">{isRu ? 'Стиль GitHub' : isZh ? 'GitHub 风格' : 'GitHub Style'}</option>
+                  <option value="light">{isRu ? 'Минималистичная светлая' : isZh ? '极简白 (Minimal)' : 'Minimal Light'}</option>
+                  <option value="dark">{isRu ? 'Тёмная' : isZh ? '暗夜黑 (Dark)' : 'Midnight Dark'}</option>
                 </select>
               </div>
             </div>
             <div className="space-y-2 pt-2 text-xs">
               <label className="flex items-center justify-between cursor-pointer">
-                <span>{isZh ? '启用 GitHub Flavored 语法 (表格/任务列表)' : 'GFM Flavor'}</span>
+                <span>{isRu ? 'GFM' : isZh ? '启用 GitHub Flavored 语法 (表格/任务列表)' : 'GFM Flavor'}</span>
                 <input
                   type="checkbox"
                   checked={gfm}
@@ -75,7 +76,7 @@ export function ImportAppendToolOptions({
                 />
               </label>
               <label className="flex items-center justify-between cursor-pointer">
-                <span>{isZh ? '代码块多语言彩色高亮' : 'Code Syntax Highlighting'}</span>
+                <span>{isRu ? 'Подсветка синтаксиса кода' : isZh ? '代码块多语言彩色高亮' : 'Code Syntax Highlighting'}</span>
                 <input
                   type="checkbox"
                   checked={syntaxHighlight}
@@ -99,11 +100,11 @@ export function ImportAppendToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? 'JSON 结构体转 PDF 参数' : 'JSON to PDF Settings'}
+              {isRu ? 'Настройки JSON в PDF' : isZh ? 'JSON 结构体转 PDF 参数' : 'JSON to PDF Settings'}
             </label>
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '字号 (pt)' : 'Font Size'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Размер шрифта' : isZh ? '字号 (pt)' : 'Font Size'}</label>
                 <input
                   type="number"
                   min="8"
@@ -114,19 +115,19 @@ export function ImportAppendToolOptions({
                 />
               </div>
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '缩进空格数' : 'Indent Spaces'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Отступ' : isZh ? '缩进空格数' : 'Indent Spaces'}</label>
                 <select
                   value={indentSpaces}
                   onChange={(e) => onChange('indentSpaces', parseInt(e.target.value) || 2)}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-border bg-background"
                 >
-                  <option value={2}>{isZh ? '2 空格' : '2 Spaces'}</option>
-                  <option value={4}>{isZh ? '4 空格' : '4 Spaces'}</option>
+                  <option value={2}>{isRu ? '2 пробела' : isZh ? '2 空格' : '2 Spaces'}</option>
+                  <option value={4}>{isRu ? '4 пробела' : isZh ? '4 空格' : '4 Spaces'}</option>
                 </select>
               </div>
             </div>
             <div className="pt-2 flex items-center justify-between text-xs">
-              <span>{isZh ? '在左侧显示行号' : 'Show Line Numbers'}</span>
+              <span>{isRu ? 'Показывать номера строк' : isZh ? '在左侧显示行号' : 'Show Line Numbers'}</span>
               <input
                 type="checkbox"
                 checked={showLineNumbers}
@@ -148,11 +149,11 @@ export function ImportAppendToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '纯文本 TXT 排版参数' : 'Text to PDF Settings'}
+              {isRu ? 'Настройки текста в PDF' : isZh ? '纯文本 TXT 排版参数' : 'Text to PDF Settings'}
             </label>
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '字号 (pt)' : 'Font Size'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Размер шрифта' : isZh ? '字号 (pt)' : 'Font Size'}</label>
                 <input
                   type="number"
                   min="9"
@@ -163,15 +164,15 @@ export function ImportAppendToolOptions({
                 />
               </div>
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '行间距倍率' : 'Line Height'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Межстрочный интервал' : isZh ? '行间距倍率' : 'Line Height'}</label>
                 <select
                   value={lineHeight}
                   onChange={(e) => onChange('lineHeight', parseFloat(e.target.value) || 1.5)}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-border bg-background"
                 >
-                  <option value={1.2}>{isZh ? '1.2 倍紧凑' : '1.2x Compact'}</option>
-                  <option value={1.5}>{isZh ? '1.5 倍标准' : '1.5x Normal'}</option>
-                  <option value={1.8}>{isZh ? '1.8 倍宽松' : '1.8x Relaxed'}</option>
+                  <option value={1.2}>{isRu ? '1,2× плотно' : isZh ? '1.2 倍紧凑' : '1.2x Compact'}</option>
+                  <option value={1.5}>{isRu ? '1,5× обычно' : isZh ? '1.5 倍标准' : '1.5x Normal'}</option>
+                  <option value={1.8}>{isRu ? '1,8× свободно' : isZh ? '1.8 倍宽松' : '1.8x Relaxed'}</option>
                 </select>
               </div>
             </div>
@@ -188,11 +189,11 @@ export function ImportAppendToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '电子邮件 EML 转 PDF 参数' : 'Email to PDF Settings'}
+              {isRu ? 'Настройки письма в PDF' : isZh ? '电子邮件 EML 转 PDF 参数' : 'Email to PDF Settings'}
             </label>
             <div className="space-y-2 text-xs">
               <label className="flex items-center justify-between cursor-pointer">
-                <span>{isZh ? '在表头包含抄送 (CC) 与密送 (BCC)' : 'Include CC & BCC Headers'}</span>
+                <span>{isRu ? 'Включить заголовки «Копия» и «Скрытая копия»' : isZh ? '在表头包含抄送 (CC) 与密送 (BCC)' : 'Include CC & BCC Headers'}</span>
                 <input
                   type="checkbox"
                   checked={includeCcBcc}
@@ -201,7 +202,7 @@ export function ImportAppendToolOptions({
                 />
               </label>
               <label className="flex items-center justify-between cursor-pointer">
-                <span>{isZh ? '列出邮件附件清单明细' : 'List Attachments Table'}</span>
+                <span>{isRu ? 'Таблица вложений' : isZh ? '列出邮件附件清单明细' : 'List Attachments Table'}</span>
                 <input
                   type="checkbox"
                   checked={includeAttachments}
@@ -223,11 +224,11 @@ export function ImportAppendToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '漫画归档 CBZ 转 PDF' : 'CBZ to PDF Settings'}
+              {isRu ? 'Настройки CBZ в PDF' : isZh ? '漫画归档 CBZ 转 PDF' : 'CBZ to PDF Settings'}
             </label>
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
-                <span>{isZh ? '图片压缩画质' : 'Image Quality'}</span>
+                <span>{isRu ? 'Качество изображений' : isZh ? '图片压缩画质' : 'Image Quality'}</span>
                 <span className="font-semibold text-primary">{Math.round(quality * 100)}%</span>
               </div>
               <input
@@ -241,7 +242,7 @@ export function ImportAppendToolOptions({
               />
             </div>
             <div className="pt-2 flex items-center justify-between text-xs">
-              <span>{isZh ? '保持原始漫画页面纵横比' : 'Maintain Aspect Ratio'}</span>
+              <span>{isRu ? 'Сохранять пропорции' : isZh ? '保持原始漫画页面纵横比' : 'Maintain Aspect Ratio'}</span>
               <input
                 type="checkbox"
                 checked={maintainAspectRatio}
@@ -261,17 +262,17 @@ export function ImportAppendToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? 'DJVU 古籍扫描转 PDF' : 'DJVU to PDF Settings'}
+              {isRu ? 'Настройки DJVU в PDF' : isZh ? 'DJVU 古籍扫描转 PDF' : 'DJVU to PDF Settings'}
             </label>
             <div className="space-y-1.5">
-              <label className="text-xs text-muted-foreground">{isZh ? '解码清晰度 (DPI)' : 'DPI'}</label>
+              <label className="text-xs text-muted-foreground">{isRu ? 'DPI' : isZh ? '解码清晰度 (DPI)' : 'DPI'}</label>
               <select
                 value={dpi}
                 onChange={(e) => onChange('dpi', parseInt(e.target.value) || 150)}
                 className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-border bg-background"
               >
-                <option value={150}>{isZh ? '150 DPI (标准平衡)' : '150 DPI (Balanced)'}</option>
-                <option value={300}>{isZh ? '300 DPI (高清字迹)' : '300 DPI (Sharp)'}</option>
+                <option value={150}>{isRu ? '150 DPI (сбалансированно)' : isZh ? '150 DPI (标准平衡)' : '150 DPI (Balanced)'}</option>
+                <option value={300}>{isRu ? '300 DPI (чётко)' : isZh ? '300 DPI (高清字迹)' : '300 DPI (Sharp)'}</option>
               </select>
             </div>
           </div>
@@ -288,11 +289,11 @@ export function ImportAppendToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? 'Photoshop PSD 转 PDF' : 'PSD to PDF Settings'}
+              {isRu ? 'Настройки PSD в PDF' : isZh ? 'Photoshop PSD 转 PDF' : 'PSD to PDF Settings'}
             </label>
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
-                <span>{isZh ? '页边距留白' : 'Margin'}</span>
+                <span>{isRu ? 'Поля' : isZh ? '页边距留白' : 'Margin'}</span>
                 <span className="font-semibold text-primary">{margin} pt</span>
               </div>
               <input
@@ -306,7 +307,7 @@ export function ImportAppendToolOptions({
             </div>
             <div className="space-y-2 pt-2 text-xs">
               <label className="flex items-center justify-between cursor-pointer">
-                <span>{isZh ? '画板内容居中对齐' : 'Center Image'}</span>
+                <span>{isRu ? 'Центрировать изображение' : isZh ? '画板内容居中对齐' : 'Center Image'}</span>
                 <input
                   type="checkbox"
                   checked={centerImage}
@@ -315,7 +316,7 @@ export function ImportAppendToolOptions({
                 />
               </label>
               <label className="flex items-center justify-between cursor-pointer">
-                <span>{isZh ? '自动缩放适应纸张大小' : 'Scale to Fit'}</span>
+                <span>{isRu ? 'Вписать в страницу' : isZh ? '自动缩放适应纸张大小' : 'Scale to Fit'}</span>
                 <input
                   type="checkbox"
                   checked={scaleToFit}
@@ -338,15 +339,15 @@ export function ImportAppendToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '添加附件嵌入参数' : 'Add Attachments Settings'}
+              {isRu ? 'Настройки добавления вложений' : isZh ? '添加附件嵌入参数' : 'Add Attachments Settings'}
             </label>
             <div className="space-y-2 text-xs">
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '嵌入层级' : 'Attachment Level'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Уровень вложения' : isZh ? '嵌入层级' : 'Attachment Level'}</label>
                 <div className="grid grid-cols-2 gap-2">
                   {[
-                    { id: 'document', label: isZh ? '整篇文档级附件' : 'Document-Level' },
-                    { id: 'page', label: isZh ? '特定页面关联附件' : 'Page-Level' },
+                    { id: 'document', label: isRu ? 'Документ' : isZh ? '整篇文档级附件' : 'Document-Level' },
+                    { id: 'page', label: isRu ? 'Страница' : isZh ? '特定页面关联附件' : 'Page-Level' },
                   ].map((l) => (
                     <button
                       key={l.id}
@@ -366,7 +367,7 @@ export function ImportAppendToolOptions({
 
               {attachmentLevel === 'page' && (
                 <div>
-                  <label className="text-muted-foreground block mb-1">{isZh ? '绑定目标页码' : 'Target Page Number'}</label>
+                  <label className="text-muted-foreground block mb-1">{isRu ? 'Номер страницы' : isZh ? '绑定目标页码' : 'Target Page Number'}</label>
                   <input
                     type="number"
                     min="1"
@@ -378,12 +379,12 @@ export function ImportAppendToolOptions({
               )}
 
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '附件说明备注 (可选)' : 'Description (Optional)'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Описание (необязательно)' : isZh ? '附件说明备注 (可选)' : 'Description (Optional)'}</label>
                 <input
                   type="text"
                   value={description}
                   onChange={(e) => onChange('description', e.target.value)}
-                  placeholder={isZh ? '如 附件证明资料、原始数据表' : 'e.g. Supporting documents, raw spreadsheet'}
+                  placeholder={isRu ? 'например, сопроводительные документы, исходная таблица' : isZh ? '如 附件证明资料、原始数据表' : 'e.g. Supporting documents, raw spreadsheet'}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-border bg-background"
                 />
               </div>
@@ -401,15 +402,15 @@ export function ImportAppendToolOptions({
         <div className="space-y-4">
           <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3">
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-              {isZh ? '管理与编辑附件选项' : 'Manage Attachments Settings'}
+              {isRu ? 'Настройки управления вложениями' : isZh ? '管理与编辑附件选项' : 'Manage Attachments Settings'}
             </label>
             <div className="space-y-2 text-xs">
               <div>
-                <label className="text-muted-foreground block mb-1">{isZh ? '操作类型' : 'Action Type'}</label>
+                <label className="text-muted-foreground block mb-1">{isRu ? 'Действие' : isZh ? '操作类型' : 'Action Type'}</label>
                 <div className="grid grid-cols-2 gap-2">
                   {[
-                    { id: 'view-delete', label: isZh ? '查看并按需删除' : 'View & Delete' },
-                    { id: 'purge-all', label: isZh ? '一键清空全部附件' : 'Purge All' },
+                    { id: 'view-delete', label: isRu ? 'Просмотр и удаление' : isZh ? '查看并按需删除' : 'View & Delete' },
+                    { id: 'purge-all', label: isRu ? 'Удалить всё' : isZh ? '一键清空全部附件' : 'Purge All' },
                   ].map((a) => (
                     <button
                       key={a.id}
@@ -432,7 +433,7 @@ export function ImportAppendToolOptions({
 
               {action === 'view-delete' && (
                 <label className="flex items-center justify-between p-2 rounded-lg border border-border/50 hover:bg-muted/40 cursor-pointer pt-1">
-                  <span>{isZh ? '彻底抹除所有已内嵌附件' : 'Purge All Embedded Attachments'}</span>
+                  <span>{isRu ? 'Удалить все встроенные вложения' : isZh ? '彻底抹除所有已内嵌附件' : 'Purge All Embedded Attachments'}</span>
                   <input
                     type="checkbox"
                     checked={removeAll}
