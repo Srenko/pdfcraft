@@ -70,6 +70,7 @@ export function getToolContent(locale: Locale, toolId: string): ToolContent | un
     pl: toolContentPl,
     cs: toolContentCs,
     hi: toolContentHi,
+    ru: toolContentEn, // replaced by toolContentRu below when available
   };
 
   const localeContent = contentMap[locale];

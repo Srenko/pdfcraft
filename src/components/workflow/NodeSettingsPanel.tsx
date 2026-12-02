@@ -788,6 +788,8 @@ const getToolSettingsConfig = (): Record<string, ToolSettingsConfig> => ({
                 defaultValue: 'eng',
                 options: [
                     { value: 'eng', labelKey: 'English' },
+                    { value: 'rus', labelKey: 'Русский' },
+                    { value: 'rus+eng', labelKey: 'Русский + English' },
                     { value: 'chi_sim', labelKey: '简体中文' },
                     { value: 'chi_tra', labelKey: '繁體中文' },
                     { value: 'jpn', labelKey: '日本語（横書き）' },

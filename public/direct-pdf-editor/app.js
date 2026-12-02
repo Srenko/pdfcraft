@@ -9105,6 +9105,18 @@ function updateChrome() {
   $('pageLabel').textContent = has
     ? `${eng.pageIndex + 1} / ${eng.pageCount}`
     : '– / –';
+  // Visible page counter (#pageLabel is hidden by CSS in favour of these)
+  {
+    const pIn = $('pageInput');
+    const pTot = $('pageTotal');
+    if (pIn) {
+      if (document.activeElement !== pIn)
+        pIn.value = has ? String(eng.pageIndex + 1) : '';
+      pIn.max = has ? String(eng.pageCount) : '';
+      pIn.disabled = !has;
+    }
+    if (pTot) pTot.textContent = '/ ' + (has ? eng.pageCount : 0);
+  }
   $('zoomLabel').textContent = Math.round(state.zoom * 100) + '%';
   const objSel = state.selection?.kind === 'object';
   const paraSel = state.selection?.kind === 'para';
@@ -9554,6 +9566,31 @@ function wireUI() {
   $('redo').addEventListener('click', () => restore(state.redo, state.undo));
   $('prev').addEventListener('click', () => goToPage(P().pageIndex - 1));
   $('next').addEventListener('click', () => goToPage(P().pageIndex + 1));
+  // Jump to the page typed into #pageInput
+  {
+    const pIn = $('pageInput');
+    if (pIn) {
+      const go = () => {
+        const eng = P();
+        const n = parseInt(pIn.value, 10);
+        if (eng && eng.doc && n >= 1 && n <= eng.pageCount && n - 1 !== eng.pageIndex)
+          goToPage(n - 1);
+        else updateChrome();
+      };
+      pIn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          go();
+          pIn.blur();
+        } else if (e.key === 'Escape') {
+          pIn.blur();
+          updateChrome();
+        }
+      });
+      pIn.addEventListener('change', go);
+      pIn.addEventListener('blur', () => setTimeout(updateChrome, 0));
+    }
+  }
   $('zoomIn').addEventListener('click', () => setZoom(state.zoom * 1.25));
   $('zoomOut').addEventListener('click', () => setZoom(state.zoom / 1.25));
   $('zoomFit').addEventListener('click', fitZoom);

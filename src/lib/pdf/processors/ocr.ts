@@ -14,6 +14,7 @@ import type {
 import { PDFErrorCode } from '@/types/pdf';
 import { BasePDFProcessor } from '../processor';
 import { loadPdfjs, loadPdfLib } from '../loader';
+import { withBasePath } from '@/lib/utils/path';
 
 /**
  * Supported OCR languages (single source of truth for every OCR entry point:
@@ -21,6 +22,7 @@ import { loadPdfjs, loadPdfLib } from '../loader';
  */
 export const OCR_LANGUAGES = [
   'eng',
+  'rus',
   'chi_sim',
   'chi_tra',
   'jpn',
@@ -64,6 +66,8 @@ export function getDefaultOcrLanguages(locale?: string): OCRLanguage[] {
       return ['chi_tra', 'eng'];
     case 'ko':
       return ['kor', 'eng'];
+    case 'ru':
+      return ['rus', 'eng'];
     default:
       return ['eng'];
   }
@@ -228,6 +232,7 @@ const DEFAULT_OPTIONS: OCROptions = {
  */
 export const OCR_LANGUAGE_NAMES: Record<OCRLanguage, string> = {
   eng: 'English',
+  rus: 'Russian',
   chi_sim: 'Chinese (Simplified)',
   chi_tra: 'Chinese (Traditional)',
   jpn: 'Japanese (Horizontal)',
@@ -769,7 +774,12 @@ export class OCRProcessor extends BasePDFProcessor {
     const Tesseract = await import('tesseract.js');
     const langString = languages && languages.length > 0 ? languages.join('+') : 'eng';
 
+    // Tesseract worker, core and language data are self-hosted under /tesseract
+    // (see scripts/fetch-tesseract-assets.sh) so OCR works on networks that block CDNs.
     this.tesseractWorker = await Tesseract.createWorker(langString, 1, {
+      workerPath: withBasePath('/tesseract/worker.min.js'),
+      corePath: withBasePath('/tesseract/core'),
+      langPath: withBasePath('/tesseract/lang'),
       logger: (m: any) => {
         if (m && m.status) {
           const percent = typeof m.progress === 'number' ? Math.round(m.progress * 100) : 0;
@@ -905,7 +915,11 @@ export class OCRProcessor extends BasePDFProcessor {
     const fileBytes = await readFileAsUint8Array(originalFile);
     const pdfDoc = await pdfLib.PDFDocument.load(fileBytes);
 
-    // Register fontkit and load Unicode font for non-Latin characters (Chinese, Japanese, Korean, etc.)
+    // Register fontkit and load Unicode font for non-ASCII characters.
+    // NotoSansSC (16 MB, embedded unsubset) is only needed for CJK scripts; for
+    // Latin/Cyrillic/Greek text the 400 KB LiberationSans keeps the output small.
+    const needsCjkFont = (options.languages || []).some((l) => CJK_LANGUAGES.has(l) || l === 'kor');
+    const unicodeFontFile = needsCjkFont ? 'NotoSansSC-Regular.ttf' : 'LiberationSans-Regular.ttf';
     let unicodeFont: any = null;
     try {
       const fontkit = await import('@pdf-lib/fontkit');
@@ -914,7 +928,7 @@ export class OCRProcessor extends BasePDFProcessor {
       let fontBuffer: ArrayBuffer | null = null;
       if (typeof window !== 'undefined') {
         try {
-          const res = await fetch('/fonts/NotoSansSC-Regular.ttf');
+          const res = await fetch(withBasePath(`/fonts/${unicodeFontFile}`));
           if (res.ok) {
             fontBuffer = await res.arrayBuffer();
           }
@@ -925,7 +939,7 @@ export class OCRProcessor extends BasePDFProcessor {
         try {
           const fs = await import('fs');
           const path = await import('path');
-          const localPath = path.resolve(process.cwd(), 'public/fonts/NotoSansSC-Regular.ttf');
+          const localPath = path.resolve(process.cwd(), `public/fonts/${unicodeFontFile}`);
           if (fs.existsSync(localPath)) {
             const fileBuf = fs.readFileSync(localPath);
             fontBuffer = fileBuf.buffer.slice(fileBuf.byteOffset, fileBuf.byteOffset + fileBuf.byteLength);

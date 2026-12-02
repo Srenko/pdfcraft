@@ -591,6 +591,8 @@ export function ExportToolOptions({
                 onChange={(e) => onChange('language', e.target.value)}
                 className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-border bg-background"
               >
+                <option value="rus+eng">Русский + English</option>
+                <option value="rus">Русский</option>
                 <option value="chi_sim+eng">{isZh ? '简体中文 + 英文 (推荐)' : 'Simplified Chinese + English'}</option>
                 <option value="eng">{isZh ? '英语 (English)' : isJa ? '英語のみ' : 'English Only'}</option>
                 <option value="chi_tra+eng">{isZh ? '繁体中文 + 英文' : 'Traditional Chinese + English'}</option>

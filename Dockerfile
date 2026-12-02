@@ -31,6 +31,9 @@ ENV BASE_PATH=$BASE_PATH
 ENV APP_VERSION=$APP_VERSION
 ENV DISABLE_UPDATE_CHECK=$DISABLE_UPDATE_CHECK
 ENV DOCKER_BUILD=true
+# 1 vCPU / 2 GB build host: give Node a larger heap (backed by swap)
+ENV NODE_OPTIONS=--max-old-space-size=4096
+RUN sh scripts/fetch-tesseract-assets.sh public/tesseract
 RUN --mount=type=cache,target=/root/.npm \
     --mount=type=cache,target=/app/.next/cache \
     npm run build
